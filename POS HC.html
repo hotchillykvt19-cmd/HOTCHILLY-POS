@@ -1,0 +1,3434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOT CHILLY POS — HC Restaurant & Enterprise ERP</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            odoo: {
+              purple: '#714B67',
+              purpleDark: '#5A3A52',
+              purpleLight: '#F3ECF1',
+              teal: '#017E84',
+              tealDark: '#016368',
+              bg: '#F8F9FA',
+              border: '#DEE2E6',
+              text: '#212529',
+              muted: '#6C757D'
+            },
+            chilly: {
+              red: '#E23744',
+              dark: '#C4222F'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8F9FA;
+      color: #212529;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Odoo Home App Grid Gradient */
+    .odoo-home-bg {
+      background-color: #251C28;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(113, 75, 103, 0.55) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(1, 126, 132, 0.35) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(113, 75, 103, 0.4) 0px, transparent 55%);
+    }
+
+    /* Odoo App Tile Squircle */
+    .odoo-app-tile {
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease;
+    }
+    .odoo-app-tile:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    /* FSSAI Veg / Non-Veg Badges */
+    .diet-badge {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .diet-veg { border: 1.5px solid #0F8A65; }
+    .diet-veg::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #0F8A65;
+    }
+    .diet-nonveg { border: 1.5px solid #B91C1C; }
+    .diet-nonveg::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 3.5px solid transparent;
+      border-right: 3.5px solid transparent;
+      border-bottom: 6px solid #B91C1C;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-odoo { animation: fadeSlide 0.18s ease-out forwards; }
+
+    /* Dedicated Thermal Receipt Print Isolation */
+    #thermal-print-area { display: none; }
+    @media print {
+      @page { margin: 0; }
+      body > *:not(#thermal-print-area) { display: none !important; }
+      #thermal-print-area {
+        display: block !important;
+        width: 80mm !important;
+        max-width: 80mm !important;
+        margin: 0 auto !important;
+        padding: 4mm !important;
+        background: #fff !important;
+        color: #000 !important;
+        font-family: 'Courier New', Courier, monospace !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-odoo-purple selection:text-white">
+
+  <!-- Non-blocking Odoo Notification Toast Stack -->
+  <div id="toast-stack" class="fixed top-14 right-4 z-[200] flex flex-col gap-2 w-80 max-w-[92vw] pointer-events-none"></div>
+
+  <!-- Hidden Thermal Slip Area -->
+  <div id="thermal-print-area"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: ODOO MULTI-STAFF LOGIN NUMBER & PIN AUTHENTICATION            -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="min-h-screen odoo-home-bg flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-white/15 animate-odoo">
+      
+      <!-- Left: Confidential Security Notice & Terminal Info (No IDs or PINs Exposed) -->
+      <div class="md:col-span-6 bg-[#1F1823] text-white p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3.5 pb-5 border-b border-white/10">
+            <img
+              data-hc-logo
+              src=""
+              alt="HOT CHILLY RESTAURANT Logo"
+              class="w-16 h-16 rounded-full object-cover bg-white p-0.5 shadow-lg ring-2 ring-odoo-purple shrink-0"
+            />
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg font-black tracking-tight text-white">HOT CHILLY POS</span>
+                <span class="px-2 py-0.5 rounded bg-odoo-purple text-[10px] font-extrabold uppercase tracking-wider">HC-19</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-0.5">HOT CHILLY RESTAURANT • Mechinagar 6 Kakarvitta</p>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-4">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+              <div class="flex items-center gap-2 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                <span>🛡️</span>
+                <span>Confidential Terminal Security</span>
+              </div>
+              <p class="text-xs text-gray-300 leading-relaxed">
+                Staff Login Numbers and Security PINs are strictly confidential and hidden from this terminal screen to prevent unauthorized access or manipulation.
+              </p>
+            </div>
+
+            <div class="space-y-2 text-xs text-gray-300">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-odoo-purple/40 border border-odoo-purple flex items-center justify-center text-xs">1</span>
+                <span>Enter your personal <strong>Staff Login Number</strong></span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-odoo-purple/40 border border-odoo-purple flex items-center justify-center text-xs">2</span>
+                <span>Enter your private <strong>Security PIN</strong></span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-odoo-purple/40 border border-odoo-purple flex items-center justify-center text-xs">3</span>
+                <span>All actions are logged under your Login #</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-gray-400">
+          <span>🔒 Encrypted RBAC Session • Audit Logged</span>
+          <span class="text-gray-500 font-semibold">Protected Terminal</span>
+        </div>
+      </div>
+
+      <!-- Right: Odoo Sign-In & Numeric PIN Keypad -->
+      <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-white">
+        <div class="max-w-xs mx-auto w-full space-y-3.5">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-odoo-purple">HC Database: hot_chilly_erp</div>
+            <h1 class="text-xl font-black text-gray-900 mt-0.5">Welcome to Hot Chilly</h1>
+            <p class="text-[11px] text-gray-500 mt-0.5">Enter your assigned Staff Login Number & Security PIN</p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="login-staff-id" class="block text-xs font-bold text-gray-700">Staff Login Number</label>
+              <div class="flex gap-1 text-[10px] font-bold">
+                <button type="button" id="pad-target-id" onclick="setLoginPadTarget('id')" class="px-2 py-0.5 rounded bg-odoo-purple text-white">Login #</button>
+                <button type="button" id="pad-target-pin" onclick="setLoginPadTarget('pin')" class="px-2 py-0.5 rounded bg-gray-100 text-gray-600">PIN</button>
+              </div>
+            </div>
+            <input
+              id="login-staff-id"
+              type="text"
+              onfocus="setLoginPadTarget('id')"
+              onkeydown="if(event.key==='Enter') document.getElementById('login-staff-pin').focus()"
+              placeholder="e.g., 1000 or 1002"
+              class="w-full px-3 py-2 rounded-lg border border-gray-300 font-mono text-base font-black tracking-wider uppercase focus:border-odoo-purple outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="login-staff-pin" class="block text-xs font-bold text-gray-700 mb-1">Security PIN</label>
+            <input
+              id="login-staff-pin"
+              type="password"
+              maxlength="6"
+              onfocus="setLoginPadTarget('pin')"
+              onkeydown="if(event.key==='Enter') handleStaffLogin()"
+              placeholder="••••"
+              class="w-full px-3 py-2 rounded-lg border border-gray-300 text-center text-lg font-black tracking-[0.4em] focus:border-odoo-purple outline-none"
+            />
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="appendLoginDigit('1')" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">1</button>
+            <button type="button" onclick="appendLoginDigit('2')" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">2</button>
+            <button type="button" onclick="appendLoginDigit('3')" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">3</button>
+            <button type="button" onclick="appendLoginDigit('4')" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">4</button>
+            <button type="button" onclick="appendLoginDigit('5')" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">5</button>
+            <button type="button" onclick="appendLoginDigit('6')" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">6</button>
+            <button type="button" onclick="appendLoginDigit('7')" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">7</button>
+            <button type="button" onclick="appendLoginDigit('8')" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">8</button>
+            <button type="button" onclick="appendLoginDigit('9')" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">9</button>
+            <button type="button" onclick="clearLoginField()" class="py-2 rounded-lg bg-red-50 hover:bg-red-100 font-bold text-xs text-red-700">CLEAR</button>
+            <button type="button" onclick="appendLoginDigit('0')" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-sm">0</button>
+            <button type="button" onclick="backspaceLoginField()" class="py-2 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-xs">⌫</button>
+          </div>
+
+          <button
+            type="button"
+            onclick="handleStaffLogin()"
+            class="w-full py-2.5 rounded-lg bg-odoo-purple hover:bg-odoo-purpleDark text-white font-extrabold text-sm shadow transition"
+          >
+            Log in to Odoo POS
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: AUTHENTIC ODOO 18 ENTERPRISE SHELL                            -->
+  <!-- ===================================================================== -->
+  <div id="erp-workspace" class="hidden min-h-screen flex flex-col">
+
+    <!-- ODOO TOP PURPLE SYSTRAY / NAVBAR -->
+    <header class="bg-odoo-purple text-white h-12 px-3 sm:px-4 flex items-center justify-between border-b border-black/15 sticky top-0 z-40 select-none">
+      <!-- Left: Odoo Waffle App Drawer Button + Current App Name + Sub-Menus -->
+      <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar">
+        <button
+          type="button"
+          onclick="toggleOdooHomeLauncher()"
+          title="Home Menu (Odoo App Switcher)"
+          class="w-8 h-8 rounded hover:bg-white/15 flex items-center justify-center transition shrink-0"
+        >
+          <!-- 3x3 Odoo Waffle Grid Icon -->
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 16 16">
+            <rect x="1" y="1" width="3.5" height="3.5" rx="0.7"/>
+            <rect x="6.25" y="1" width="3.5" height="3.5" rx="0.7"/>
+            <rect x="11.5" y="1" width="3.5" height="3.5" rx="0.7"/>
+            <rect x="1" y="6.25" width="3.5" height="3.5" rx="0.7"/>
+            <rect x="6.25" y="6.25" width="3.5" height="3.5" rx="0.7"/>
+            <rect x="11.5" y="6.25" width="3.5" height="3.5" rx="0.7"/>
+            <rect x="1" y="11.5" width="3.5" height="3.5" rx="0.7"/>
+            <rect x="6.25" y="11.5" width="3.5" height="3.5" rx="0.7"/>
+            <rect x="11.5" y="11.5" width="3.5" height="3.5" rx="0.7"/>
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <img data-hc-logo src="" alt="HOT CHILLY Logo" class="w-7 h-7 rounded-full object-cover bg-white p-0.5" />
+          <span id="odoo-current-app-title" class="font-bold text-sm tracking-tight">Floor Plan</span>
+        </div>
+
+        <!-- Odoo App Sub-Menus (Filtered strictly by RBAC) -->
+        <nav id="odoo-app-submenus" class="hidden md:flex items-center gap-1 pl-2 border-l border-white/20 text-xs font-medium"></nav>
+      </div>
+
+      <!-- Right: Odoo Systray (Session Status, Owner Admin Shield, Logged-in User + Login #) -->
+      <div class="flex items-center gap-2 shrink-0 text-xs">
+        <button
+          type="button"
+          id="systray-session-btn"
+          onclick="openSessionModal()"
+          class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 font-semibold transition"
+          title="POS Register Session & Closing Z-Report"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="session-pill-label">Main Register • Open</span>
+        </button>
+
+        <button
+          type="button"
+          id="systray-admin-btn"
+          onclick="openAdminOrRequestOwnerElevation()"
+          class="px-2.5 py-1 rounded bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/35 text-amber-200 font-bold flex items-center gap-1 transition"
+          title="Owner Super-Admin Control Center"
+        >
+          <span>👑</span>
+          <span id="systray-admin-label" class="hidden lg:inline">Owner Admin</span>
+        </button>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-white/20">
+          <div class="w-6 h-6 rounded bg-odoo-teal flex items-center justify-center font-black text-[11px]" id="systray-user-avatar">O</div>
+          <div class="hidden md:flex flex-col leading-tight">
+            <span id="active-staff-name" class="font-bold text-[11px]">Owner</span>
+            <span id="active-staff-role" class="text-[9px] font-mono text-purple-200">ID #1000 • OWNER</span>
+          </div>
+          <button
+            type="button"
+            onclick="lockAndSwitchStaff()"
+            class="px-2 py-1 rounded bg-black/25 hover:bg-black/40 font-semibold text-[11px] transition"
+            title="Lock Screen / Switch Staff Login #"
+          >
+            🔒 Switch
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- ODOO HOME APP LAUNCHER OVERLAY (THE SIGNATURE ODOO WAFFLE GRID)     -->
+    <!-- =================================================================== -->
+    <div id="odoo-home-launcher" class="hidden flex-1 odoo-home-bg text-white p-6 sm:p-10 flex flex-col items-center justify-center animate-odoo">
+      <div class="w-full max-w-4xl space-y-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <div class="flex items-center gap-3.5">
+            <img data-hc-logo src="" alt="HOT CHILLY Logo" class="w-14 h-14 rounded-full object-cover bg-white p-0.5 shadow-lg" />
+            <div>
+              <h2 class="text-xl font-black tracking-tight">HOT CHILLY RESTAURANT — Odoo Apps</h2>
+              <p class="text-xs text-gray-300">Mechinagar 6 Kakarvitta • Role-Based App Launcher</p>
+            </div>
+          </div>
+          <div class="text-right text-xs text-gray-300">
+            <div>Login #: <strong id="launcher-user-label" class="text-white font-mono">1000</strong></div>
+            <div id="launcher-access-badge" class="text-[11px] text-amber-300 font-bold">Full Owner Admin Access</div>
+          </div>
+        </div>
+
+        <!-- Odoo App Icons Grid (Shows authorized apps + locked badges for restricted staff) -->
+        <div id="odoo-app-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-5 sm:gap-7 py-2"></div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ODOO CONTROL PANEL (BREADCRUMBS, ACTION BUTTONS & VIEW SWITCHER)    -->
+    <!-- =================================================================== -->
+    <div id="odoo-control-panel" class="bg-white border-b border-odoo-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Primary Action Button + Breadcrumb Path -->
+      <div class="flex items-center gap-3">
+        <div id="odoo-cp-actions" class="flex items-center gap-1.5"></div>
+        <div class="flex items-center gap-1.5 text-sm">
+          <button type="button" onclick="toggleOdooHomeLauncher()" class="text-odoo-teal hover:underline font-semibold">Apps</button>
+          <span class="text-gray-400">/</span>
+          <span id="odoo-breadcrumb-current" class="font-bold text-gray-900">Floor Plan</span>
+        </div>
+      </div>
+
+      <!-- Right: Role Access Pill + Odoo Search Bar -->
+      <div id="odoo-cp-right" class="flex items-center gap-2">
+        <span id="cp-role-badge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+          👑 Owner Full Access
+        </span>
+        <div class="relative hidden sm:block">
+          <input
+            id="odoo-global-search"
+            type="text"
+            oninput="handleOdooControlSearch(this.value)"
+            placeholder="Search..."
+            class="pl-3 pr-7 py-1 rounded border border-gray-300 text-xs w-48 focus:w-64 focus:border-odoo-purple outline-none transition-all"
+          />
+          <span class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 text-xs">🔍</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MAIN ODOO APPLICATION VIEWPORT                                      -->
+    <!-- =================================================================== -->
+    <main id="odoo-main-viewport" class="flex-1 flex flex-col">
+
+      <!-- 1. ODOO RESTAURANT FLOOR PLAN VIEW -->
+      <section id="mod-floor" class="erp-module p-4 sm:p-5 max-w-[1600px] w-full mx-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-odoo-border rounded-lg p-3">
+          <div id="floor-tabs" class="flex items-center gap-1.5"></div>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs text-gray-600">
+            <span class="flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Free</span>
+            <span class="flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-chilly-red"></span> Occupied</span>
+            <span class="flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Billing</span>
+            <span class="flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Reserved</span>
+            <span class="flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Cleaning</span>
+          </div>
+        </div>
+
+        <!-- Odoo Floor Canvas -->
+        <div class="bg-[#EFECE6] border border-odoo-border rounded-xl p-5 min-h-[62vh] shadow-inner">
+          <div id="floor-tables-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- 2. ODOO POINT OF SALE SPLIT-SCREEN REGISTER -->
+      <section id="mod-pos" class="erp-module hidden flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-92px)]">
+        
+        <!-- LEFT 5 COLS: ODOO RECEIPT PANEL + CLASSIC ODOO NUMPAD -->
+        <div class="lg:col-span-5 bg-white border-r border-odoo-border flex flex-col justify-between">
+          <!-- Ticket Header -->
+          <div class="px-3.5 py-2.5 bg-gray-50 border-b border-odoo-border flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="switchErpModule('floor')" class="px-2.5 py-1 rounded bg-white border border-gray-300 hover:bg-gray-100 font-bold text-gray-700">
+                ← Floor
+              </button>
+              <span id="pos-ticket-badge" class="px-2.5 py-1 rounded bg-odoo-purple text-white font-extrabold">T-01</span>
+              <span id="pos-order-id-label" class="font-mono text-gray-500">#ORD-1001</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-gray-500 font-semibold">Guests:</span>
+              <input id="pos-guest-count" type="number" min="1" max="40" value="2" onchange="updateCurrentOrderMeta()" class="w-11 px-1.5 py-0.5 rounded border border-gray-300 text-center font-bold" />
+            </div>
+          </div>
+
+          <!-- Customer & Mechinagar Delivery Zone Selector -->
+          <div class="px-3.5 py-2 bg-white border-b border-odoo-border grid grid-cols-2 gap-2 text-xs">
+            <select id="pos-customer-select" onchange="handlePosCustomerChange()" class="px-2.5 py-1.5 rounded border border-gray-300 font-semibold text-gray-800 outline-none focus:border-odoo-purple">
+              <option value="">Walk-in Customer</option>
+            </select>
+            <select id="pos-delivery-zone" onchange="handlePosDeliveryZoneChange()" class="px-2.5 py-1.5 rounded border border-gray-300 font-semibold text-gray-800 outline-none focus:border-odoo-purple">
+              <option value="dinein">Dine-In / Takeaway (Rs. 0)</option>
+              <option value="kakarvitta">Kakarvitta (Rs. 50 / FREE 500+)</option>
+              <option value="gairi_gaun">Gairi Gaun (Rs. 50)</option>
+              <option value="jorshimal">Jorshimal (Rs. 80)</option>
+              <option value="aayabari">Aayabari (Rs. 80)</option>
+              <option value="pyaribhatta">Pyaribhatta (Rs. 80)</option>
+              <option value="itabhatta">Itabhatta (Rs. 100)</option>
+              <option value="nakalbanda">Nakalbanda (Rs. 100)</option>
+              <option value="sathighatta">Sathighatta (Rs. 100)</option>
+              <option value="dhulabari">Dhulabari (Rs. 200)</option>
+              <option value="others">Others... (Distance-Based)</option>
+            </select>
+          </div>
+
+          <div id="pos-other-distance-row" class="hidden px-3.5 py-1.5 bg-amber-50 border-b border-amber-200 flex items-center justify-between text-xs">
+            <span class="font-semibold text-amber-900">Distance from Kakarvitta (km) @ Rs. 20/km:</span>
+            <input id="pos-other-km" type="number" min="1" max="50" step="0.5" value="3" oninput="renderPosTicket()" class="w-16 px-2 py-0.5 rounded border border-amber-300 bg-white font-bold text-right" />
+          </div>
+
+          <!-- Order Lines List -->
+          <div id="pos-cart-items" class="flex-1 divide-y divide-gray-100 overflow-y-auto min-h-[160px] max-h-[34vh]"></div>
+
+          <!-- Odoo Totals Summary Bar -->
+          <div id="pos-totals-box" class="px-3.5 py-2.5 bg-gray-50 border-t border-odoo-border text-xs space-y-1"></div>
+
+          <!-- Classic Odoo POS Action & Numpad Keypad -->
+          <div class="border-t border-odoo-border bg-gray-100 p-2 space-y-1.5 select-none">
+            <div class="grid grid-cols-4 gap-1 text-[11px] font-bold">
+              <button type="button" onclick="openOrderNoteModal()" class="py-1.5 rounded bg-white hover:bg-gray-50 border border-gray-300 text-gray-800">📝 Note</button>
+              <button type="button" onclick="printProformaSlip()" class="py-1.5 rounded bg-white hover:bg-gray-50 border border-gray-300 text-gray-800">🖨️ Bill</button>
+              <button type="button" id="btn-pos-disc-modal" onclick="openDiscountModal()" class="py-1.5 rounded bg-white hover:bg-gray-50 border border-gray-300 text-gray-800">% Disc</button>
+              <button type="button" onclick="sendOrderToKitchen()" class="py-1.5 rounded bg-amber-500 hover:bg-amber-600 text-gray-950 font-extrabold">👨‍🍳 Order (KOT)</button>
+            </div>
+
+            <!-- Odoo Numpad + Payment Button Grid -->
+            <div class="grid grid-cols-12 gap-1.5">
+              <div class="col-span-8 grid grid-cols-4 gap-1 text-xs font-extrabold">
+                <button type="button" onclick="posNumpadInput('1')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">1</button>
+                <button type="button" onclick="posNumpadInput('2')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">2</button>
+                <button type="button" onclick="posNumpadInput('3')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">3</button>
+                <button type="button" id="numpad-mode-qty" onclick="setPosNumpadMode('qty')" class="py-2 rounded bg-odoo-purple text-white border border-odoo-purple">Qty</button>
+
+                <button type="button" onclick="posNumpadInput('4')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">4</button>
+                <button type="button" onclick="posNumpadInput('5')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">5</button>
+                <button type="button" onclick="posNumpadInput('6')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">6</button>
+                <button type="button" id="numpad-mode-disc" onclick="setPosNumpadMode('disc')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300 text-gray-700">% Disc</button>
+
+                <button type="button" onclick="posNumpadInput('7')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">7</button>
+                <button type="button" onclick="posNumpadInput('8')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">8</button>
+                <button type="button" onclick="posNumpadInput('9')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">9</button>
+                <button type="button" id="numpad-mode-price" onclick="setPosNumpadMode('price')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300 text-gray-700">Price</button>
+
+                <button type="button" onclick="posNumpadClearLine()" class="py-2 rounded bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px]">Void</button>
+                <button type="button" onclick="posNumpadInput('0')" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">0</button>
+                <button type="button" onclick="posNumpadResetBuffer()" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">C</button>
+                <button type="button" onclick="posNumpadBackspace()" class="py-2 rounded bg-white hover:bg-gray-50 border border-gray-300">⌫</button>
+              </div>
+
+              <!-- Odoo Large Teal/Green Payment Button -->
+              <div class="col-span-4 flex flex-col">
+                <button
+                  type="button"
+                  id="btn-pos-payment"
+                  onclick="openPaymentScreenModal()"
+                  class="flex-1 rounded-lg bg-odoo-teal hover:bg-odoo-tealDark text-white font-black text-sm flex flex-col items-center justify-center p-2 shadow transition"
+                >
+                  <span class="text-xl mb-0.5">💳</span>
+                  <span>Payment</span>
+                  <span id="pos-pay-btn-sub" class="text-[10px] font-semibold text-teal-100 mt-0.5">Settle Bill</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 7 COLS: ODOO PRODUCT CATALOG & CATEGORY TABS -->
+        <div class="lg:col-span-7 bg-[#F3F4F6] p-3.5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-odoo-border">
+            <div id="pos-category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            <input
+              id="pos-product-search"
+              type="text"
+              oninput="renderPosProductsGrid()"
+              placeholder="Search dish / SKU..."
+              class="px-3 py-1.5 rounded border border-gray-300 text-xs w-44 focus:border-odoo-purple outline-none"
+            />
+          </div>
+
+          <div id="pos-products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 overflow-y-auto max-h-[75vh] pr-1"></div>
+        </div>
+      </section>
+
+      <!-- 3. ODOO PREPARATION DISPLAY (KDS) -->
+      <section id="mod-kds" class="erp-module hidden p-4 sm:p-5 max-w-[1600px] w-full mx-auto space-y-4">
+        <div class="bg-white border border-odoo-border rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded bg-odoo-purple text-white text-xs font-extrabold">Preparation Display</span>
+            <span class="text-xs text-gray-600 font-semibold">Live Kitchen Order Tickets (KOT)</span>
+          </div>
+          <div id="kds-summary-pills" class="flex items-center gap-2 text-xs font-bold"></div>
+        </div>
+        <div id="kds-tickets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- 4. ODOO DELIVERY DISPATCH & MECHINAGAR ZONES -->
+      <section id="mod-delivery" class="erp-module hidden p-4 sm:p-5 max-w-[1600px] w-full mx-auto space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 bg-white border border-odoo-border rounded-lg p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black text-gray-900">Active Delivery Dispatch Queue</h3>
+              <button type="button" onclick="openNewDeliveryModal()" class="px-3 py-1.5 rounded bg-odoo-purple text-white text-xs font-bold">+ New Delivery Order</button>
+            </div>
+            <div id="delivery-orders-list" class="space-y-2.5"></div>
+          </div>
+          <div class="lg:col-span-4 bg-white border border-odoo-border rounded-lg p-4 space-y-2.5">
+            <h3 class="text-sm font-black text-gray-900">Mechinagar Delivery Rate Tariff</h3>
+            <div id="delivery-zone-tariff-list" class="divide-y divide-gray-100 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ODOO POS ORDERS & INVOICES LIST VIEW -->
+      <section id="mod-orders" class="erp-module hidden p-4 sm:p-5 max-w-[1600px] w-full mx-auto">
+        <div class="bg-white border border-odoo-border rounded-lg overflow-hidden">
+          <div class="p-3.5 border-b border-odoo-border flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-black text-gray-900">POS Orders & Receipts</h3>
+            <span id="orders-access-note" class="text-[11px] text-gray-500 font-semibold"></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 border-b border-odoo-border text-gray-600 uppercase font-extrabold">
+                <tr>
+                  <th class="p-3">Order Ref</th>
+                  <th class="p-3">Date / Time</th>
+                  <th class="p-3">Table / Zone</th>
+                  <th class="p-3">Staff Login #</th>
+                  <th class="p-3">Payment</th>
+                  <th class="p-3 text-right">Total</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ODOO INVENTORY & STOCK ALERTS -->
+      <section id="mod-inventory" class="erp-module hidden p-4 sm:p-5 max-w-[1600px] w-full mx-auto">
+        <div class="bg-white border border-odoo-border rounded-lg overflow-hidden">
+          <div class="p-3.5 border-b border-odoo-border flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-black text-gray-900">Kitchen Stock & Raw Material Inventory</h3>
+            <button type="button" onclick="restockAllLowItems()" class="px-3 py-1.5 rounded bg-odoo-teal hover:bg-odoo-tealDark text-white text-xs font-bold">+ Replenish Low Stock</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 border-b border-odoo-border text-gray-600 uppercase font-extrabold">
+                <tr>
+                  <th class="p-3">SKU</th>
+                  <th class="p-3">Ingredient / Item</th>
+                  <th class="p-3">Category</th>
+                  <th class="p-3 text-right">On Hand</th>
+                  <th class="p-3 text-right">Min Alert</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3 text-right">Adjust</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table-body" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ODOO CUSTOMERS (CRM) & LOYALTY -->
+      <section id="mod-crm" class="erp-module hidden p-4 sm:p-5 max-w-[1600px] w-full mx-auto">
+        <div class="bg-white border border-odoo-border rounded-lg p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-gray-900">Customers, Loyalty Points & Credit Ledger</h3>
+            <button type="button" onclick="openNewCustomerModal()" class="px-3 py-1.5 rounded bg-odoo-purple text-white text-xs font-bold">+ New Customer</button>
+          </div>
+          <div id="crm-customers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- 8. ODOO REPORTING, ITEM-WISE SALES & Z-REPORT ANALYTICS (OWNER / MANAGER ONLY) -->
+      <section id="mod-accounting" class="erp-module hidden p-4 sm:p-5 max-w-[1600px] w-full mx-auto space-y-4">
+        <!-- Global Date Range & Export Toolbar -->
+        <div class="bg-white border border-odoo-border rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-black text-gray-900">Sales Reporting, Item-Wise Sold Records & Accounting</h3>
+            <p class="text-[11px] text-gray-500">Complete record of every dish sold, daily revenue totals, payment methods, and staff sales performance.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="font-bold text-gray-600">From:
+              <input id="sales-date-from" type="date" onchange="renderAccountingModule()" class="ml-1 px-2 py-1 rounded border border-gray-300 font-semibold" />
+            </label>
+            <label class="font-bold text-gray-600">To:
+              <input id="sales-date-to" type="date" onchange="renderAccountingModule()" class="ml-1 px-2 py-1 rounded border border-gray-300 font-semibold" />
+            </label>
+            <button type="button" onclick="setSalesFilterToday()" class="px-2.5 py-1 rounded bg-odoo-purpleLight text-odoo-purple hover:bg-purple-200 font-bold">Today</button>
+            <button type="button" onclick="resetSalesDateFilter()" class="px-2.5 py-1 rounded bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">All Dates</button>
+            <button type="button" onclick="exportDateWiseSalesCsv()" class="px-3 py-1.5 rounded bg-odoo-teal hover:bg-odoo-tealDark text-white font-bold">⬇️ Orders CSV</button>
+            <button type="button" onclick="exportItemsSoldCsv()" class="px-3 py-1.5 rounded bg-emerald-700 hover:bg-emerald-800 text-white font-bold">⬇️ Items Sold CSV</button>
+            <button type="button" onclick="printZReportSlip()" class="px-3 py-1.5 rounded bg-odoo-purple hover:bg-odoo-purpleDark text-white font-bold">🖨️ Print Z-Report</button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div id="accounting-kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Reporting Sub-Tabs -->
+        <div class="bg-white border border-odoo-border rounded-lg p-2 flex flex-wrap gap-1.5 text-xs font-bold">
+          <button type="button" onclick="switchReportSubTab('items_sold')" id="report-tab-items_sold" class="report-subtab px-3 py-1.5 rounded bg-odoo-purple text-white">🍽️ Items Sold Report (Product-Wise)</button>
+          <button type="button" onclick="switchReportSubTab('datewise_orders')" id="report-tab-datewise_orders" class="report-subtab px-3 py-1.5 rounded bg-gray-100 text-gray-700">📅 Date-Wise Orders & Invoices</button>
+          <button type="button" onclick="switchReportSubTab('category_payment')" id="report-tab-category_payment" class="report-subtab px-3 py-1.5 rounded bg-gray-100 text-gray-700">📊 Category, Payment & Staff Breakdown</button>
+        </div>
+
+        <!-- Report Panel 1: Product / Item-Wise Sold Quantities & Revenue -->
+        <div id="report-panel-items_sold" class="report-panel bg-white border border-odoo-border rounded-lg p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-sm font-black text-gray-900">Product-Wise Sold Quantity & Revenue Ledger</h4>
+              <p class="text-[11px] text-gray-500">Exact count of every menu item sold in the selected date range, ranked by quantity sold.</p>
+            </div>
+            <span id="items-sold-total-badge" class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold">0 Total Units Sold</span>
+          </div>
+          <div class="overflow-x-auto border border-gray-200 rounded-lg">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 border-b border-gray-200 uppercase font-extrabold text-gray-600">
+                <tr>
+                  <th class="p-2.5">#</th>
+                  <th class="p-2.5">Dish / Product Name</th>
+                  <th class="p-2.5">Category</th>
+                  <th class="p-2.5 text-right">Unit Price</th>
+                  <th class="p-2.5 text-right">Qty Sold</th>
+                  <th class="p-2.5 text-right">Total Sales (Rs.)</th>
+                  <th class="p-2.5 text-right">Share %</th>
+                </tr>
+              </thead>
+              <tbody id="items-sold-tbody" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Report Panel 2: Date-Wise Sales Details & Filter Bar -->
+        <div id="report-panel-datewise_orders" class="report-panel hidden bg-white border border-odoo-border rounded-lg p-4 space-y-3">
+          <div>
+            <h4 class="text-sm font-black text-gray-900">Daily Revenue Summary & Order-by-Order Ledger</h4>
+            <p class="text-[11px] text-gray-500">Click any date card below to filter orders for that exact day.</p>
+          </div>
+
+          <!-- Daily Summary Strip -->
+          <div id="datewise-daily-summary" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs"></div>
+
+          <!-- Date-Wise Itemized Sales Table -->
+          <div class="overflow-x-auto border border-gray-200 rounded-lg">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 border-b border-gray-200 uppercase font-extrabold text-gray-600">
+                <tr>
+                  <th class="p-2.5">Date</th>
+                  <th class="p-2.5">Order Ref</th>
+                  <th class="p-2.5">Items Sold</th>
+                  <th class="p-2.5">Table / Zone</th>
+                  <th class="p-2.5">Staff Login #</th>
+                  <th class="p-2.5">Payment</th>
+                  <th class="p-2.5 text-right">Delivery</th>
+                  <th class="p-2.5 text-right">Grand Total</th>
+                  <th class="p-2.5 text-right">WhatsApp</th>
+                </tr>
+              </thead>
+              <tbody id="datewise-sales-tbody" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Report Panel 3: Category, Payment Journal & Staff Sales Breakdown -->
+        <div id="report-panel-category_payment" class="report-panel hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white border border-odoo-border rounded-lg p-4 space-y-3">
+              <h4 class="text-sm font-black text-gray-900">Sales by Menu Category</h4>
+              <div id="accounting-category-breakdown" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="bg-white border border-odoo-border rounded-lg p-4 space-y-3">
+              <h4 class="text-sm font-black text-gray-900">Sales by Staff Operator</h4>
+              <div id="accounting-staff-breakdown" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+          <div class="bg-white border border-odoo-border rounded-lg p-4 space-y-3">
+            <h4 class="text-sm font-black text-gray-900">Payment Journal Breakdown</h4>
+            <div id="accounting-journal-breakdown" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. ODOO EMPLOYEES, STAFF LOGIN NUMBERS & ATTENDANCE -->
+      <section id="mod-staff" class="erp-module hidden p-4 sm:p-5 max-w-[1600px] w-full mx-auto space-y-4">
+        <div class="bg-white border border-odoo-border rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-black text-gray-900">Staff Login Numbers, Role Access & Shift Attendance</h3>
+              <p class="text-[11px] text-gray-500">Every staff member has a unique Login Number & restricted Odoo app permissions. Owner has full Admin rights.</p>
+            </div>
+            <button type="button" id="btn-add-staff-employee" onclick="openAddStaffModal()" class="px-3 py-1.5 rounded bg-odoo-purple text-white text-xs font-bold">+ Add Staff Login #</button>
+          </div>
+          <div id="staff-directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- 10. ODOO OWNER SUPER-ADMIN CONTROL CENTER (FULL DATA & SYSTEM ACCESS) -->
+      <section id="mod-admin" class="erp-module hidden p-4 sm:p-5 max-w-[1600px] w-full mx-auto space-y-4">
+        <!-- Owner Admin Banner -->
+        <div class="bg-[#1F1823] text-white rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 border border-odoo-purple/40">
+          <div class="flex items-center gap-3.5">
+            <img data-hc-logo src="" alt="HOT CHILLY Logo" class="w-12 h-12 rounded-full object-cover bg-white p-0.5" />
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-400 text-gray-950 text-[10px] font-black uppercase">Owner Super-Admin</span>
+                <h2 class="text-base sm:text-lg font-black">HOT CHILLY POS — Full System & Master Data Control</h2>
+              </div>
+              <p class="text-xs text-gray-300 mt-0.5">Unrestricted access to all staff login numbers, role permissions, menu pricing, tax rules, delivery rates, and complete database export/reset.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="exportFullDatabaseJson()" class="px-3 py-2 rounded-lg bg-odoo-teal hover:bg-odoo-tealDark font-bold">⬇️ Export Full DB (JSON)</button>
+            <button type="button" onclick="confirmFactoryResetWithOwnerPin()" class="px-3 py-2 rounded-lg bg-red-600 hover:bg-red-700 font-bold">⚠️ Factory Reset</button>
+          </div>
+        </div>
+
+        <!-- Admin Sub-Tabs -->
+        <div class="bg-white border border-odoo-border rounded-lg p-2 flex flex-wrap gap-1.5 text-xs font-bold">
+          <button type="button" onclick="switchAdminSubTab('staff_rbac')" id="admin-tab-staff_rbac" class="admin-subtab px-3 py-1.5 rounded bg-odoo-purple text-white">👥 Staff Login # & Permissions</button>
+          <button type="button" onclick="switchAdminSubTab('branding_whatsapp')" id="admin-tab-branding_whatsapp" class="admin-subtab px-3 py-1.5 rounded bg-gray-100 text-gray-700">🖼️ Logo & WhatsApp Order API</button>
+          <button type="button" onclick="switchAdminSubTab('menu_catalog')" id="admin-tab-menu_catalog" class="admin-subtab px-3 py-1.5 rounded bg-gray-100 text-gray-700">🍽️ Menu & Pricing Master</button>
+          <button type="button" onclick="switchAdminSubTab('tax_zones')" id="admin-tab-tax_zones" class="admin-subtab px-3 py-1.5 rounded bg-gray-100 text-gray-700">💰 Tax, Discounts & Delivery Tariff</button>
+          <button type="button" onclick="switchAdminSubTab('master_db')" id="admin-tab-master_db" class="admin-subtab px-3 py-1.5 rounded bg-gray-100 text-gray-700">🗄️ Master Data & Audit Logs</button>
+        </div>
+
+        <!-- Admin Sub-Tab Panels -->
+        <div id="admin-subtab-content" class="bg-white border border-odoo-border rounded-lg p-4"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ODOO PAYMENT VALIDATION MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden border border-odoo-border animate-odoo">
+      <div class="px-5 py-3.5 bg-odoo-purple text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black">Odoo Payment Validation</h3>
+          <p id="pay-modal-subtitle" class="text-xs text-purple-200">Select payment journal and validate receipt</p>
+        </div>
+        <button type="button" onclick="closePaymentModal()" class="w-8 h-8 rounded bg-white/15 hover:bg-white/25 font-bold">✕</button>
+      </div>
+
+      <div class="p-5 grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div class="md:col-span-5 space-y-2">
+          <div class="text-xs font-extrabold uppercase text-gray-500">Payment Method</div>
+          <button type="button" onclick="selectPaymentJournal('Cash')" id="pay-journal-Cash" class="pay-journal-btn w-full p-3 rounded-lg border-2 border-odoo-purple bg-odoo-purpleLight text-left font-bold text-xs flex items-center justify-between">
+            <span>💵 Cash Counter</span>
+            <span class="text-odoo-purple">Selected</span>
+          </button>
+          <button type="button" onclick="selectPaymentJournal('Fonepay QR')" id="pay-journal-Fonepay QR" class="pay-journal-btn w-full p-3 rounded-lg border border-gray-200 hover:bg-gray-50 text-left font-bold text-xs flex items-center justify-between">
+            <span>📱 Fonepay / eSewa QR</span>
+          </button>
+          <button type="button" onclick="selectPaymentJournal('Card POS')" id="pay-journal-Card POS" class="pay-journal-btn w-full p-3 rounded-lg border border-gray-200 hover:bg-gray-50 text-left font-bold text-xs flex items-center justify-between">
+            <span>💳 Bank Card Terminal</span>
+          </button>
+          <button type="button" onclick="selectPaymentJournal('Customer Credit')" id="pay-journal-Customer Credit" class="pay-journal-btn w-full p-3 rounded-lg border border-gray-200 hover:bg-gray-50 text-left font-bold text-xs flex items-center justify-between">
+            <span>📒 Customer Credit (Khata)</span>
+          </button>
+        </div>
+
+        <div class="md:col-span-7 bg-gray-50 border border-gray-200 rounded-xl p-4 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs text-gray-600 font-semibold">
+              <span>Amount Due</span>
+              <span id="pay-due-amount" class="text-lg font-black text-gray-900">Rs. 0</span>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Tendered Amount (Rs.)</label>
+              <input id="pay-tendered-input" type="number" oninput="updatePaymentChangeDisplay()" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-base font-black text-right outline-none focus:border-odoo-purple" />
+            </div>
+            <div class="flex justify-between text-xs font-bold pt-1">
+              <span class="text-gray-600">Change Return</span>
+              <span id="pay-change-amount" class="text-emerald-700 font-black">Rs. 0</span>
+            </div>
+            <div id="pay-qr-preview" class="hidden pt-2 flex flex-col items-center bg-white p-3 rounded-lg border border-gray-200">
+              <div id="fonepay-qrcode-box"></div>
+              <span class="text-[10px] font-bold text-gray-500 mt-1.5">Scan Fonepay / eSewa QR • HOT CHILLY RESTAURANT</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="validateAndCompleteOrder()" class="w-full py-3 rounded-lg bg-odoo-teal hover:bg-odoo-tealDark text-white font-black text-sm shadow transition">
+            ✅ Validate & Print Receipt
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OWNER PIN ELEVATION / AUTHORIZATION MODAL (FOR LIMITED STAFF)         -->
+  <!-- ===================================================================== -->
+  <div id="owner-auth-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-xl shadow-2xl overflow-hidden border border-odoo-border animate-odoo">
+      <div class="px-4 py-3 bg-[#1F1823] text-white flex items-center justify-between">
+        <span class="text-xs font-black uppercase tracking-wider text-amber-300">👑 Owner Authorization Required</span>
+        <button type="button" onclick="closeOwnerAuthModal()" class="text-gray-400 hover:text-white font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p id="owner-auth-reason" class="text-xs text-gray-600 font-medium">
+          Your current Staff Login Number has limited access. Enter the Owner PIN (default: 1234) to authorize this action.
+        </p>
+        <input
+          id="owner-auth-pin-input"
+          type="password"
+          maxlength="6"
+          onkeydown="if(event.key==='Enter') confirmOwnerElevation()"
+          placeholder="Owner PIN (1234)"
+          class="w-full px-3 py-2.5 rounded-lg border border-gray-300 text-center text-lg font-black tracking-[0.35em] outline-none focus:border-odoo-purple"
+        />
+        <div class="flex gap-2">
+          <button type="button" onclick="closeOwnerAuthModal()" class="flex-1 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700">Cancel</button>
+          <button type="button" onclick="confirmOwnerElevation()" class="flex-1 py-2 rounded-lg bg-odoo-purple hover:bg-odoo-purpleDark text-xs font-extrabold text-white">Authorize</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADD / EDIT STAFF LOGIN NUMBER MODAL (OWNER ONLY)                      -->
+  <!-- ===================================================================== -->
+  <div id="staff-editor-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-xl shadow-2xl overflow-hidden border border-odoo-border animate-odoo">
+      <div class="px-5 py-3.5 bg-odoo-purple text-white flex items-center justify-between">
+        <h3 id="staff-modal-title" class="text-sm font-black">Create / Edit Staff Login Number</h3>
+        <button type="button" onclick="closeStaffEditorModal()" class="font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="edit-staff-original-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Staff Login Number *</label>
+            <input id="edit-staff-login-num" type="text" placeholder="e.g., 1006" class="w-full px-3 py-2 rounded border border-gray-300 font-mono font-extrabold uppercase" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Security PIN (4 digits) *</label>
+            <input id="edit-staff-pin" type="text" maxlength="6" placeholder="e.g., 6666" class="w-full px-3 py-2 rounded border border-gray-300 font-mono font-extrabold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Employee Full Name *</label>
+            <input id="edit-staff-name" type="text" placeholder="e.g., Sita Gurung" class="w-full px-3 py-2 rounded border border-gray-300 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Role Tier *</label>
+            <select id="edit-staff-role" onchange="applyRolePresetToCheckboxes(this.value)" class="w-full px-3 py-2 rounded border border-gray-300 font-bold">
+              <option value="OWNER">Owner (Full Admin Access)</option>
+              <option value="MANAGER">Manager (Operations Access)</option>
+              <option value="CASHIER" selected>Cashier (Limited POS & Floor)</option>
+              <option value="WAITER">Waiter (Limited Floor & KOT)</option>
+              <option value="CHEF">Chef (Limited Kitchen KDS)</option>
+              <option value="RIDER">Rider (Limited Delivery)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-gray-700 mb-1.5">Allowed Odoo Modules (Restricted Access Control)</label>
+          <div id="edit-staff-perms-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-gray-50 p-3 rounded-lg border border-gray-200"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <label class="flex items-center gap-2 font-bold text-gray-700">
+            <input id="edit-staff-can-discount" type="checkbox" class="rounded text-odoo-purple" />
+            Allow Custom Discounts & Voids
+          </label>
+          <label class="flex items-center gap-2 font-bold text-gray-700">
+            <input id="edit-staff-active" type="checkbox" checked class="rounded text-odoo-purple" />
+            Account Active
+          </label>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeStaffEditorModal()" class="px-4 py-2 rounded bg-gray-100 font-bold text-gray-700">Cancel</button>
+          <button type="button" onclick="saveStaffAccount()" class="px-4 py-2 rounded bg-odoo-purple text-white font-extrabold">Save Staff Login #</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SESSION & CLOSING Z-REPORT MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div id="session-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-xl shadow-2xl overflow-hidden border border-odoo-border animate-odoo">
+      <div class="px-5 py-3.5 bg-odoo-purple text-white flex items-center justify-between">
+        <h3 class="text-sm font-black">POS Register Session • POS/2026/001</h3>
+        <button type="button" onclick="closeSessionModal()" class="font-bold">✕</button>
+      </div>
+      <div id="session-modal-body" class="p-5 space-y-3 text-xs"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EMBEDDED HOT CHILLY RESTAURANT CIRCULAR LOGO (CRISP VECTOR EMBLEM)
+    // =========================================================================
+    const HOT_CHILLY_LOGO_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+        <defs>
+          <radialGradient id="bgGrad" cx="50%" cy="45%" r="52%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="88%" stop-color="#F7F7F7"/>
+            <stop offset="100%" stop-color="#E5E7EB"/>
+          </radialGradient>
+          <linearGradient id="chiliGrad" x1="20%" y1="15%" x2="85%" y2="85%">
+            <stop offset="0%" stop-color="#FF3B30"/>
+            <stop offset="55%" stop-color="#D91E2A"/>
+            <stop offset="100%" stop-color="#990F17"/>
+          </linearGradient>
+          <linearGradient id="flameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#DC2626"/>
+            <stop offset="55%" stop-color="#F97316"/>
+            <stop offset="100%" stop-color="#FACC15"/>
+          </linearGradient>
+          <path id="topArc" d="M 46,154 A 104,104 0 0,1 215,66" fill="none"/>
+          <path id="botArc" d="M 96,195 Q 132,248 225,244" fill="none"/>
+        </defs>
+        <circle cx="150" cy="150" r="146" fill="url(#bgGrad)" stroke="#E5E7EB" stroke-width="3"/>
+        <path d="M 58,196 A 102,102 0 0,1 246,102 A 108,108 0 0,0 64,198 Z" fill="#65A30D"/>
+        <path d="M 68,208 A 94,94 0 0,1 182,72 A 98,98 0 0,0 74,210 Z" fill="#DC2626"/>
+        <text fill="#DC2626" font-family="Arial Black, Impact, sans-serif" font-size="25" font-weight="900" letter-spacing="2">
+          <textPath href="#topArc" startOffset="4%">HOT CHILLY</textPath>
+        </text>
+        <!-- Crossed Green Fork & Spoon -->
+        <g transform="translate(178,126) rotate(-36)" fill="#65A30D">
+          <rect x="-2.5" y="6" width="5" height="44" rx="2.5"/>
+          <rect x="-7" y="-14" width="2.2" height="16" rx="1"/>
+          <rect x="-3" y="-14" width="2.2" height="16" rx="1"/>
+          <rect x="1" y="-14" width="2.2" height="16" rx="1"/>
+          <rect x="5" y="-14" width="2.2" height="16" rx="1"/>
+          <path d="M -7,0 Q 0,8 7,0 L 4,7 L -4,7 Z"/>
+        </g>
+        <g transform="translate(178,126) rotate(36)" fill="#65A30D">
+          <rect x="-2.5" y="6" width="5" height="44" rx="2.5"/>
+          <ellipse cx="0" cy="-7" rx="8" ry="12"/>
+        </g>
+        <!-- Flame -->
+        <path d="M 184,210 C 174,185 194,165 190,142 C 204,154 206,170 203,182 C 214,164 212,130 228,108 C 224,136 238,150 232,175 C 242,162 246,144 244,126 C 264,152 268,194 245,216 C 226,225 196,222 184,210 Z" fill="url(#flameGrad)"/>
+        <!-- Red Chili Pepper -->
+        <path d="M 96,138 C 82,165 88,214 132,238 C 174,260 228,252 246,232 C 252,225 245,217 234,217 C 194,216 156,196 144,152 C 139,134 110,126 96,138 Z" fill="url(#chiliGrad)"/>
+        <!-- Chili Green Cap & Stem -->
+        <path d="M 94,142 C 102,122 128,118 144,144 L 132,136 L 118,144 L 106,135 Z" fill="#4D7C0F"/>
+        <path d="M 118,125 C 122,106 132,90 126,78 C 134,76 140,84 137,98 C 134,110 128,120 126,127 Z" fill="#65A30D"/>
+        <text fill="#FFFFFF" font-family="Arial Black, sans-serif" font-size="15.5" font-weight="900" letter-spacing="1.2">
+          <textPath href="#botArc" startOffset="6%">RESTAURANT</textPath>
+        </text>
+      </svg>
+    `);
+
+    function getActiveRestaurantLogo() {
+      return (erpState && erpState.settings && erpState.settings.customLogo) || HOT_CHILLY_LOGO_SVG;
+    }
+
+    function hydrateBrandLogos() {
+      const logoSrc = getActiveRestaurantLogo();
+      document.querySelectorAll('img[data-hc-logo]').forEach(img => {
+        img.src = logoSrc;
+      });
+    }
+
+    // =========================================================================
+    // 2. ODOO MODULE REGISTRY & ROLE-BASED ACCESS CONTROL (RBAC)
+    // =========================================================================
+    const ODOO_MODULES = [
+      { id: 'floor',      name: 'Floor Plan',          icon: '🪑', color: 'bg-emerald-600', desc: 'Restaurant tables & seating' },
+      { id: 'pos',        name: 'Point of Sale',       icon: '🖥️', color: 'bg-odoo-purple', desc: 'Split-screen order register' },
+      { id: 'kds',        name: 'Preparation Display', icon: '👨‍🍳', color: 'bg-amber-600',   desc: 'Live kitchen KOT screen' },
+      { id: 'delivery',   name: 'Delivery Dispatch',   icon: '🛵', color: 'bg-rose-600',    desc: 'Mechinagar zone riders' },
+      { id: 'orders',     name: 'POS Orders',          icon: '🧾', color: 'bg-sky-600',     desc: 'Invoices & receipts' },
+      { id: 'inventory',  name: 'Inventory',           icon: '📦', color: 'bg-teal-600',    desc: 'Raw stock & alerts' },
+      { id: 'crm',        name: 'Customers (CRM)',     icon: '🤝', color: 'bg-indigo-600',  desc: 'Loyalty & Khata ledger' },
+      { id: 'accounting', name: 'Reporting & Sales',   icon: '📊', color: 'bg-cyan-700',    desc: 'Items sold, date reports & Z-Slip' },
+      { id: 'staff',      name: 'Employees',           icon: '🪪', color: 'bg-violet-600',  desc: 'Staff login # & attendance' },
+      { id: 'admin',      name: 'Owner Settings',      icon: '👑', color: 'bg-gray-900',    desc: 'Super-Admin full control' }
+    ];
+
+    const DEFAULT_STAFF_ACCOUNTS = [
+      {
+        loginNumber: '1000',
+        alias: 'ADMIN01',
+        pin: '1234',
+        name: 'Owner (Super Admin)',
+        role: 'OWNER',
+        isOwner: true,
+        canDiscountOrVoid: true,
+        active: true,
+        clockedIn: true,
+        clockInTime: '09:30 AM',
+        allowedModules: ODOO_MODULES.map(m => m.id)
+      },
+      {
+        loginNumber: '1001',
+        alias: 'MGR01',
+        pin: '1111',
+        name: 'Ramesh Thapa',
+        role: 'MANAGER',
+        isOwner: false,
+        canDiscountOrVoid: true,
+        active: true,
+        clockedIn: true,
+        clockInTime: '10:00 AM',
+        allowedModules: ['floor', 'pos', 'kds', 'delivery', 'orders', 'inventory', 'crm', 'accounting', 'staff']
+      },
+      {
+        loginNumber: '1002',
+        alias: 'CSH01',
+        pin: '2222',
+        name: 'Anjali Rai',
+        role: 'CASHIER',
+        isOwner: false,
+        canDiscountOrVoid: false,
+        active: true,
+        clockedIn: true,
+        clockInTime: '10:05 AM',
+        allowedModules: ['floor', 'pos', 'orders']
+      },
+      {
+        loginNumber: '1003',
+        alias: 'WTR01',
+        pin: '3333',
+        name: 'Bikash Limbu',
+        role: 'WAITER',
+        isOwner: false,
+        canDiscountOrVoid: false,
+        active: true,
+        clockedIn: true,
+        clockInTime: '10:15 AM',
+        allowedModules: ['floor', 'pos']
+      },
+      {
+        loginNumber: '1004',
+        alias: 'KDS01',
+        pin: '4444',
+        name: 'Chef Pemba Sherpa',
+        role: 'CHEF',
+        isOwner: false,
+        canDiscountOrVoid: false,
+        active: true,
+        clockedIn: true,
+        clockInTime: '09:45 AM',
+        allowedModules: ['kds', 'inventory']
+      },
+      {
+        loginNumber: '1005',
+        alias: 'DEL01',
+        pin: '5555',
+        name: 'Sujan Tamang',
+        role: 'RIDER',
+        isOwner: false,
+        canDiscountOrVoid: false,
+        active: true,
+        clockedIn: true,
+        clockInTime: '11:00 AM',
+        allowedModules: ['delivery', 'orders']
+      }
+    ];
+
+    // =========================================================================
+    // 3. MECHINAGAR DELIVERY ZONES (FIXED AAYABARI & OTHERS DISTANCE RATE)
+    // =========================================================================
+    const DEFAULT_DELIVERY_ZONES = {
+      dinein:      { code: 'dinein',      name: 'Dine-In / Takeaway', fee: 0,   freeAbove: null },
+      kakarvitta:  { code: 'kakarvitta',  name: 'Kakarvitta',         fee: 50,  freeAbove: 500 },
+      gairi_gaun:  { code: 'gairi_gaun',  name: 'Gairi Gaun',         fee: 50,  freeAbove: null },
+      jorshimal:   { code: 'jorshimal',   name: 'Jorshimal',          fee: 80,  freeAbove: null },
+      aayabari:    { code: 'aayabari',    name: 'Aayabari',           fee: 80,  freeAbove: null },
+      pyaribhatta: { code: 'pyaribhatta', name: 'Pyaribhatta',        fee: 80,  freeAbove: null },
+      itabhatta:   { code: 'itabhatta',   name: 'Itabhatta',          fee: 100, freeAbove: null },
+      nakalbanda:  { code: 'nakalbanda',  name: 'Nakalbanda',         fee: 100, freeAbove: null },
+      sathighatta: { code: 'sathighatta', name: 'Sathighatta',        fee: 100, freeAbove: null },
+      dhulabari:   { code: 'dhulabari',   name: 'Dhulabari',          fee: 200, freeAbove: null },
+      others:      { code: 'others',      name: 'Others (Per Km)',    fee: 20,  freeAbove: null, perKm: true }
+    };
+
+    const DEFAULT_MENU_ITEMS = [
+      { id: 'HC-01', name: 'Jhol Buff Momo (10 pcs)',      category: 'Momos',           price: 160, veg: false, available: true, emoji: '🥟' },
+      { id: 'HC-02', name: 'Crispy Chicken C-Momo',       category: 'Momos',           price: 230, veg: false, available: true, emoji: '🔥' },
+      { id: 'HC-03', name: 'Paneer Veg Steam Momo',       category: 'Momos',           price: 150, veg: true,  available: true, emoji: '🥬' },
+      { id: 'HC-04', name: 'Hotchilly Chicken Chowmein',  category: 'Noodles & Rice',  price: 180, veg: false, available: true, emoji: '🍜' },
+      { id: 'HC-05', name: 'Hyderabadi Chicken Biryani',  category: 'Noodles & Rice',  price: 340, veg: false, available: true, emoji: '🍲' },
+      { id: 'HC-06', name: 'Dragon Mixed Fried Rice',     category: 'Noodles & Rice',  price: 240, veg: false, available: true, emoji: '🍛' },
+      { id: 'HC-07', name: 'Dragon Chicken Chilly',       category: 'Starters & Grill',price: 310, veg: false, available: true, emoji: '🍗' },
+      { id: 'HC-08', name: 'Crispy Chicken Lollipop (6)', category: 'Starters & Grill',price: 290, veg: false, available: true, emoji: '🍖' },
+      { id: 'HC-09', name: 'Charcoal Pork Sekuwa',        category: 'Starters & Grill',price: 320, veg: false, available: true, emoji: '🍢' },
+      { id: 'HC-10', name: 'Paneer Chilly Dry',           category: 'Starters & Grill',price: 260, veg: true,  available: true, emoji: '🧀' },
+      { id: 'HC-11', name: 'Mechinagar Mega Feast Combo', category: 'Combos',          price: 550, veg: false, available: true, emoji: '🎉' },
+      { id: 'HC-12', name: 'Fresh Mint Masala Lemonade',  category: 'Beverages',       price: 90,  veg: true,  available: true, emoji: '🍹' }
+    ];
+
+    const DEFAULT_TABLES = [
+      { id: 'T-01', floor: 'Main Hall',    seats: 4, status: 'occupied', guests: 3 },
+      { id: 'T-02', floor: 'Main Hall',    seats: 4, status: 'free',     guests: 0 },
+      { id: 'T-03', floor: 'Main Hall',    seats: 6, status: 'billing',  guests: 5 },
+      { id: 'T-04', floor: 'Main Hall',    seats: 2, status: 'free',     guests: 0 },
+      { id: 'T-05', floor: 'Main Hall',    seats: 8, status: 'reserved', guests: 6 },
+      { id: 'T-06', floor: 'Family AC',    seats: 6, status: 'free',     guests: 0 },
+      { id: 'T-07', floor: 'Family AC',    seats: 8, status: 'free',     guests: 0 },
+      { id: 'T-08', floor: 'Family AC',    seats: 4, status: 'cleaning', guests: 0 },
+      { id: 'T-09', floor: 'Garden Patio', seats: 4, status: 'free',     guests: 0 },
+      { id: 'T-10', floor: 'Garden Patio', seats: 6, status: 'free',     guests: 0 }
+    ];
+
+    const DEFAULT_INVENTORY = [
+      { sku: 'INV-001', name: 'Fresh Chicken Breast & Wings', category: 'Meat & Poultry', qty: 18, min: 10, unit: 'kg' },
+      { sku: 'INV-002', name: 'Minced Buff Meat (Momo)',      category: 'Meat & Poultry', qty: 6,  min: 8,  unit: 'kg' },
+      { sku: 'INV-003', name: 'Basmati Long Grain Rice',      category: 'Dry Grains',     qty: 42, min: 15, unit: 'kg' },
+      { sku: 'INV-004', name: 'Fresh Paneer Blocks',          category: 'Dairy',          qty: 4,  min: 5,  unit: 'kg' },
+      { sku: 'INV-005', name: 'Refined Cooking Oil',          category: 'Oils & Spices',  qty: 25, min: 10, unit: 'L'  },
+      { sku: 'INV-006', name: 'Cold Beverages & Soda Cans',   category: 'Beverages',      qty: 64, min: 24, unit: 'pcs'}
+    ];
+
+    const DEFAULT_CUSTOMERS = [
+      { id: 'CUST-01', name: 'Prakash Adhikari', phone: '9842611223', zone: 'kakarvitta', points: 420, creditDue: 0 },
+      { id: 'CUST-02', name: 'Sunita Karki',     phone: '9814922334', zone: 'aayabari',   points: 280, creditDue: 650 },
+      { id: 'CUST-03', name: 'Dipak Bhattarai',  phone: '9852633445', zone: 'dhulabari',  points: 610, creditDue: 0 }
+    ];
+
+    // =========================================================================
+    // 4. PERSISTENT ODOO ERP STATE
+    // =========================================================================
+    const STORAGE_KEY = 'hot_chilly_odoo18_erp_v1';
+
+    let erpState = loadErpState();
+    let currentStaff = null;
+    let activeModule = 'floor';
+    let activeFloor = 'All Floors';
+    let activePosCategory = 'All';
+    let activeTableId = 'T-01';
+    let selectedLineIdx = 0;
+    let posNumpadMode = 'qty'; // 'qty' | 'disc' | 'price'
+    let posNumpadBuffer = '';
+    let selectedPaymentJournal = 'Cash';
+    let loginPadTarget = 'id'; // 'id' | 'pin'
+    let pendingOwnerCallback = null;
+    let activeAdminSubTab = 'staff_rbac';
+    let activeReportSubTab = 'items_sold';
+
+    function loadErpState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.staffAccounts) && parsed.staffAccounts.length > 0) {
+            // Ensure Owner account #1000 always exists and remains active so owner is never locked out
+            const hasOwner = parsed.staffAccounts.some(s => s.loginNumber === '1000' || s.isOwner);
+            if (!hasOwner) {
+              parsed.staffAccounts.unshift(JSON.parse(JSON.stringify(DEFAULT_STAFF_ACCOUNTS[0])));
+            }
+            return parsed;
+          }
+        }
+      } catch (e) {}
+
+      return {
+        settings: {
+          restaurantName: 'HOT CHILLY RESTAURANT',
+          branch: 'Mechinagar 6 Kakarvitta, Jhapa',
+          vatPercent: 0,
+          serviceChargePercent: 0,
+          cashierMaxDiscountPercent: 5,
+          openingFloat: 5000,
+          customLogo: '',
+          whatsappApi: {
+            enabled: true,
+            provider: 'Meta WhatsApp Cloud API',
+            businessPhone: '9779800000000',
+            phoneNumberId: '109283746501928',
+            accessToken: 'EAAGm0PX4ZCpsBA...HOTCHILLY_TOKEN',
+            webhookVerifyToken: 'hotchilly_kakarvitta_2026',
+            autoSendReceipt: true
+          }
+        },
+        staffAccounts: JSON.parse(JSON.stringify(DEFAULT_STAFF_ACCOUNTS)),
+        deliveryZones: JSON.parse(JSON.stringify(DEFAULT_DELIVERY_ZONES)),
+        menuItems: JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS)),
+        tables: JSON.parse(JSON.stringify(DEFAULT_TABLES)),
+        inventory: JSON.parse(JSON.stringify(DEFAULT_INVENTORY)),
+        customers: JSON.parse(JSON.stringify(DEFAULT_CUSTOMERS)),
+        activeCarts: {
+          'T-01': {
+            orderRef: 'ORD-1041',
+            tableId: 'T-01',
+            guests: 3,
+            customerId: 'CUST-01',
+            deliveryZone: 'dinein',
+            otherKm: 3,
+            note: 'Extra spicy jhol for momos',
+            items: [
+              { id: 'HC-01', name: 'Jhol Buff Momo (10 pcs)', price: 160, qty: 2, disc: 0 },
+              { id: 'HC-07', name: 'Dragon Chicken Chilly',   price: 310, qty: 1, disc: 0 }
+            ]
+          },
+          'T-03': {
+            orderRef: 'ORD-1042',
+            tableId: 'T-03',
+            guests: 5,
+            customerId: '',
+            deliveryZone: 'dinein',
+            otherKm: 3,
+            note: '',
+            items: [
+              { id: 'HC-05', name: 'Hyderabadi Chicken Biryani', price: 340, qty: 2, disc: 0 },
+              { id: 'HC-12', name: 'Fresh Mint Masala Lemonade', price: 90,  qty: 4, disc: 0 }
+            ]
+          }
+        },
+        kdsTickets: [
+          {
+            kotId: 'KOT-201',
+            orderRef: 'ORD-1041',
+            tableOrZone: 'Table T-01',
+            time: '14:48',
+            status: 'cooking',
+            waiter: 'Bikash Limbu (#1003)',
+            note: 'Extra spicy jhol for momos',
+            items: [
+              { name: 'Jhol Buff Momo (10 pcs)', qty: 2 },
+              { name: 'Dragon Chicken Chilly', qty: 1 }
+            ]
+          }
+        ],
+        completedOrders: [
+          {
+            orderRef: 'ORD-1038',
+            dateIso: getRelativeIsoDate(-1),
+            timestamp: getRelativeIsoDate(-1) + ', 07:40 PM',
+            tableOrZone: 'Dhulabari (Delivery)',
+            customerPhone: '9852633445',
+            staffName: 'Anjali Rai (#1002)',
+            paymentMethod: 'Cash',
+            subtotal: 860,
+            deliveryFee: 200,
+            total: 1060,
+            status: 'Paid',
+            source: 'POS',
+            items: [{ name: 'Hyderabadi Chicken Biryani', qty: 2, price: 340 }, { name: 'Hotchilly Chicken Chowmein', qty: 1, price: 180 }]
+          },
+          {
+            orderRef: 'ORD-1039',
+            dateIso: getRelativeIsoDate(0),
+            timestamp: getRelativeIsoDate(0) + ', 01:15 PM',
+            tableOrZone: 'Aayabari (Delivery)',
+            customerPhone: '9814922334',
+            staffName: 'Anjali Rai (#1002)',
+            paymentMethod: 'Fonepay QR',
+            subtotal: 550,
+            deliveryFee: 80,
+            total: 630,
+            status: 'Paid',
+            source: 'WhatsApp API',
+            items: [{ name: 'Mechinagar Mega Feast Combo', qty: 1, price: 550 }]
+          },
+          {
+            orderRef: 'ORD-1040',
+            dateIso: getRelativeIsoDate(0),
+            timestamp: getRelativeIsoDate(0) + ', 02:05 PM',
+            tableOrZone: 'Kakarvitta (Delivery)',
+            customerPhone: '9842611223',
+            staffName: 'Anjali Rai (#1002)',
+            paymentMethod: 'Cash',
+            subtotal: 620,
+            deliveryFee: 0,
+            total: 620,
+            status: 'Paid',
+            source: 'POS',
+            items: [{ name: 'Dragon Chicken Chilly', qty: 2, price: 310 }]
+          }
+        ],
+        auditLogs: [
+          { time: '09:30 AM', actor: 'Owner (#1000)', action: 'Opened Odoo POS Session POS/2026/001 with Rs. 5,000 float' }
+        ]
+      };
+    }
+
+    function getRelativeIsoDate(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function saveErpState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(erpState));
+      } catch (e) {}
+    }
+
+    function logAudit(action) {
+      const actor = currentStaff ? `${currentStaff.name} (#${currentStaff.loginNumber})` : 'System';
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      erpState.auditLogs.unshift({ time: now, actor, action });
+      if (erpState.auditLogs.length > 80) erpState.auditLogs.length = 80;
+      saveErpState();
+    }
+
+    // =========================================================================
+    // 5. STAFF LOGIN NUMBER & ROLE-BASED ACCESS CONTROL ENGINE
+    // =========================================================================
+    function renderLoginStaffCards() {
+      // Confidential Security Policy: Never render staff login IDs or PINs on the public login screen.
+      const idInput = document.getElementById('login-staff-id');
+      const pinInput = document.getElementById('login-staff-pin');
+      if (idInput) idInput.value = '';
+      if (pinInput) pinInput.value = '';
+    }
+
+    function setLoginPadTarget(target) {
+      loginPadTarget = target;
+      const btnId = document.getElementById('pad-target-id');
+      const btnPin = document.getElementById('pad-target-pin');
+      if (target === 'id') {
+        btnId.className = 'px-2 py-0.5 rounded bg-odoo-purple text-white';
+        btnPin.className = 'px-2 py-0.5 rounded bg-gray-100 text-gray-600';
+      } else {
+        btnPin.className = 'px-2 py-0.5 rounded bg-odoo-purple text-white';
+        btnId.className = 'px-2 py-0.5 rounded bg-gray-100 text-gray-600';
+      }
+    }
+
+    function appendLoginDigit(digit) {
+      const input = document.getElementById(loginPadTarget === 'id' ? 'login-staff-id' : 'login-staff-pin');
+      if (!input) return;
+      input.value = (input.value || '') + digit;
+      // Auto-advance keypad target from Login # to PIN once 4 digits are entered
+      if (loginPadTarget === 'id' && input.value.length >= 4) {
+        setLoginPadTarget('pin');
+        const pinInput = document.getElementById('login-staff-pin');
+        if (pinInput) pinInput.focus();
+      }
+    }
+
+    function clearLoginField() {
+      const input = document.getElementById(loginPadTarget === 'id' ? 'login-staff-id' : 'login-staff-pin');
+      if (input) input.value = '';
+    }
+
+    function backspaceLoginField() {
+      const input = document.getElementById(loginPadTarget === 'id' ? 'login-staff-id' : 'login-staff-pin');
+      if (input && input.value) {
+        input.value = input.value.slice(0, -1);
+      }
+    }
+
+    function isOwnerUser() {
+      return Boolean(currentStaff && (currentStaff.isOwner || currentStaff.role === 'OWNER'));
+    }
+
+    function hasModuleAccess(modId) {
+      if (!currentStaff) return false;
+      if (isOwnerUser()) return true;
+      return Array.isArray(currentStaff.allowedModules) && currentStaff.allowedModules.includes(modId);
+    }
+
+    function updateSystrayAndRoleUi() {
+      if (!currentStaff) return;
+      const owner = isOwnerUser();
+      const avatarEl = document.getElementById('systray-user-avatar');
+      const nameEl = document.getElementById('active-staff-name');
+      const roleEl = document.getElementById('active-staff-role');
+      const cpBadge = document.getElementById('cp-role-badge');
+      const launcherUser = document.getElementById('launcher-user-label');
+      const launcherBadge = document.getElementById('launcher-access-badge');
+
+      if (avatarEl) avatarEl.textContent = (currentStaff.name || 'S').charAt(0).toUpperCase();
+      if (nameEl) nameEl.textContent = currentStaff.name;
+      if (roleEl) roleEl.textContent = `ID #${currentStaff.loginNumber} • ${currentStaff.role}`;
+      if (launcherUser) launcherUser.textContent = `${currentStaff.loginNumber} (${currentStaff.name})`;
+      if (launcherBadge) {
+        launcherBadge.textContent = owner
+          ? 'Full Owner Admin Access (All 10 Apps)'
+          : `Role-Restricted Access (${(currentStaff.allowedModules || []).length} Apps)`;
+      }
+      if (cpBadge) {
+        cpBadge.textContent = owner
+          ? '👑 Owner Full Access'
+          : `🔒 ${currentStaff.role} (#${currentStaff.loginNumber})`;
+        cpBadge.className = owner
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-purple-100 text-odoo-purple border border-purple-300';
+      }
+    }
+
+    function renderTopSubmenus() {
+      const nav = document.getElementById('odoo-app-submenus');
+      if (!nav || !currentStaff) return;
+      const allowedMods = ODOO_MODULES.filter(m => hasModuleAccess(m.id));
+      nav.innerHTML = allowedMods
+        .map(m => `
+          <button
+            type="button"
+            onclick="switchErpModule('${m.id}')"
+            class="px-2.5 py-1 rounded transition ${
+              activeModule === m.id ? 'bg-white/20 text-white font-bold' : 'text-purple-100 hover:bg-white/10'
+            }"
+          >
+            ${m.name}
+          </button>
+        `)
+        .join('');
+    }
+
+    function toggleOdooHomeLauncher() {
+      const launcher = document.getElementById('odoo-home-launcher');
+      const cp = document.getElementById('odoo-control-panel');
+      const viewport = document.getElementById('odoo-main-viewport');
+      const grid = document.getElementById('odoo-app-grid');
+      if (!launcher || !grid) return;
+
+      const isOpening = launcher.classList.contains('hidden');
+      if (isOpening) {
+        grid.innerHTML = ODOO_MODULES.map(m => {
+          const allowed = hasModuleAccess(m.id);
+          return `
+            <button
+              type="button"
+              onclick="${allowed ? `switchErpModule('${m.id}')` : `showToast('Restricted: Login #${currentStaff.loginNumber} (${currentStaff.role}) does not have access to ${m.name}.', 'error')`}"
+              class="odoo-app-tile flex flex-col items-center text-center group relative ${allowed ? '' : 'opacity-45'}"
+            >
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl ${m.color} flex items-center justify-center text-3xl sm:text-4xl shadow-lg border border-white/15 relative">
+                <span>${m.icon}</span>
+                ${!allowed ? `<span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-gray-950 border border-white/30 text-xs flex items-center justify-center">🔒</span>` : ''}
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-extrabold text-white tracking-tight">${m.name}</span>
+              <span class="text-[10px] text-gray-300 line-clamp-1">${m.desc}</span>
+            </button>
+          `;
+        }).join('');
+        launcher.classList.remove('hidden');
+        cp.classList.add('hidden');
+        viewport.classList.add('hidden');
+      } else {
+        launcher.classList.add('hidden');
+        cp.classList.remove('hidden');
+        viewport.classList.remove('hidden');
+      }
+    }
+
+    function lockAndSwitchStaff() {
+      if (currentStaff) {
+        logAudit(`Locked terminal session for #${currentStaff.loginNumber}`);
+      }
+      currentStaff = null;
+      document.getElementById('erp-workspace').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      setLoginPadTarget('id');
+      renderLoginStaffCards();
+      showToast('Terminal locked. Enter Staff Login Number to continue.', 'info');
+    }
+
+    function handleStaffLogin() {
+      const rawId = (document.getElementById('login-staff-id').value || '').trim().toUpperCase();
+      const rawPin = (document.getElementById('login-staff-pin').value || '').trim();
+
+      if (!rawId || !rawPin) {
+        showToast('Enter both your Staff Login Number and Security PIN.', 'error');
+        return;
+      }
+
+      if (!Array.isArray(erpState.staffAccounts) || erpState.staffAccounts.length === 0) {
+        erpState.staffAccounts = JSON.parse(JSON.stringify(DEFAULT_STAFF_ACCOUNTS));
+        saveErpState();
+      }
+
+      const matched = erpState.staffAccounts.find(
+        s =>
+          (String(s.loginNumber || '').trim().toUpperCase() === rawId ||
+            (s.alias && String(s.alias).trim().toUpperCase() === rawId)) &&
+          String(s.pin || '').trim() === rawPin
+      );
+
+      if (!matched) {
+        showToast('Invalid Staff Login Number or Security PIN.', 'error');
+        return;
+      }
+      if (!matched.active) {
+        showToast('This Staff Login Number is deactivated. Contact Owner.', 'error');
+        return;
+      }
+
+      currentStaff = matched;
+      currentStaff.clockedIn = true;
+      if (!currentStaff.clockInTime) {
+        currentStaff.clockInTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('erp-workspace').classList.remove('hidden');
+      document.getElementById('login-staff-id').value = '';
+      document.getElementById('login-staff-pin').value = '';
+
+      updateSystrayAndRoleUi();
+      logAudit(`Logged into HOT CHILLY POS as ${currentStaff.name} (#${currentStaff.loginNumber} • ${currentStaff.role})`);
+      showToast(`Welcome, ${currentStaff.name} (#${currentStaff.loginNumber})!`, 'success');
+
+      const defaultModule =
+        currentStaff.isOwner || currentStaff.role === 'OWNER'
+          ? 'floor'
+          : (Array.isArray(currentStaff.allowedModules) && currentStaff.allowedModules[0]) || 'floor';
+
+      switchErpModule(defaultModule);
+    }
+
+    function openAdminOrRequestOwnerElevation() {
+      if (isOwnerUser()) {
+        switchErpModule('admin');
+        return;
+      }
+      requestOwnerElevation(
+        `Owner Super-Admin Settings are restricted for ${currentStaff.name} (#${currentStaff.loginNumber}). Enter Owner PIN to unlock.`,
+        () => switchErpModule('admin', true)
+      );
+    }
+
+    function switchErpModule(moduleId, bypassedByOwnerPin = false) {
+      if (!bypassedByOwnerPin && !hasModuleAccess(moduleId)) {
+        showToast(`Access Denied: Login #${currentStaff.loginNumber} (${currentStaff.role}) cannot open this module.`, 'error');
+        return;
+      }
+
+      activeModule = moduleId;
+
+      // Hide home launcher if open
+      document.getElementById('odoo-home-launcher').classList.add('hidden');
+      document.getElementById('odoo-control-panel').classList.remove('hidden');
+      document.getElementById('odoo-main-viewport').classList.remove('hidden');
+
+      document.querySelectorAll('.erp-module').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`mod-${moduleId}`);
+      if (target) target.classList.remove('hidden');
+
+      const modMeta = ODOO_MODULES.find(m => m.id === moduleId);
+      document.getElementById('odoo-current-app-title').textContent = modMeta ? modMeta.name : 'Point of Sale';
+      document.getElementById('odoo-breadcrumb-current').textContent = modMeta ? modMeta.name : 'Point of Sale';
+
+      renderTopSubmenus();
+      renderControlPanelActions(moduleId);
+
+      // Render module contents
+      if (moduleId === 'floor') renderFloorPlan();
+      if (moduleId === 'pos') renderPosWorkspace();
+      if (moduleId === 'kds') renderKdsBoard();
+      if (moduleId === 'delivery') renderDeliveryModule();
+      if (moduleId === 'orders') renderOrdersTable();
+      if (moduleId === 'inventory') renderInventoryTable();
+      if (moduleId === 'crm') renderCrmModule();
+      if (moduleId === 'accounting') renderAccountingModule();
+      if (moduleId === 'staff') renderStaffModule();
+      if (moduleId === 'admin') renderAdminModule();
+    }
+
+    function renderControlPanelActions(moduleId) {
+      const box = document.getElementById('odoo-cp-actions');
+      if (!box) return;
+
+      if (moduleId === 'floor') {
+        box.innerHTML = `<button type="button" onclick="openTableOrder('TAKEAWAY')" class="px-3 py-1 rounded bg-odoo-purple hover:bg-odoo-purpleDark text-white text-xs font-bold">+ Direct Takeaway / Delivery</button>`;
+      } else if (moduleId === 'pos') {
+        box.innerHTML = `<button type="button" onclick="switchErpModule('floor')" class="px-3 py-1 rounded bg-odoo-purple hover:bg-odoo-purpleDark text-white text-xs font-bold">Tables</button>`;
+      } else if (moduleId === 'admin') {
+        box.innerHTML = `<button type="button" onclick="openAddStaffModal()" class="px-3 py-1 rounded bg-odoo-purple hover:bg-odoo-purpleDark text-white text-xs font-bold">+ New Staff Login #</button>`;
+      } else {
+        box.innerHTML = `<button type="button" onclick="toggleOdooHomeLauncher()" class="px-3 py-1 rounded bg-odoo-purple hover:bg-odoo-purpleDark text-white text-xs font-bold">Apps</button>`;
+      }
+    }
+
+    // =========================================================================
+    // 6. OWNER PIN ELEVATION MODAL LOGIC
+    // =========================================================================
+    function requestOwnerElevation(reasonText, onSuccess) {
+      pendingOwnerCallback = onSuccess;
+      document.getElementById('owner-auth-reason').textContent = reasonText;
+      document.getElementById('owner-auth-pin-input').value = '';
+      document.getElementById('owner-auth-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('owner-auth-pin-input').focus(), 50);
+    }
+
+    function closeOwnerAuthModal() {
+      pendingOwnerCallback = null;
+      document.getElementById('owner-auth-modal').classList.add('hidden');
+    }
+
+    function confirmOwnerElevation() {
+      const enteredPin = (document.getElementById('owner-auth-pin-input').value || '').trim();
+      const ownerAccount = erpState.staffAccounts.find(s => (s.isOwner || s.role === 'OWNER') && s.active && s.pin === enteredPin);
+
+      if (!ownerAccount) {
+        showToast('Invalid Owner PIN. Authorization denied.', 'error');
+        return;
+      }
+
+      const cb = pendingOwnerCallback;
+      closeOwnerAuthModal();
+      logAudit(`Owner PIN (#${ownerAccount.loginNumber}) authorized restricted action for #${currentStaff.loginNumber}`);
+      if (typeof cb === 'function') cb();
+    }
+
+    // =========================================================================
+    // 7. FLOOR PLAN & TABLE MANAGEMENT
+    // =========================================================================
+    function renderFloorPlan() {
+      const tabsEl = document.getElementById('floor-tabs');
+      const gridEl = document.getElementById('floor-tables-grid');
+      if (!tabsEl || !gridEl) return;
+
+      const floors = ['All Floors', ...new Set(erpState.tables.map(t => t.floor))];
+      tabsEl.innerHTML = floors
+        .map(f => `
+          <button
+            type="button"
+            onclick="activeFloor='${f}'; renderFloorPlan();"
+            class="px-3 py-1.5 rounded text-xs font-bold transition ${
+              activeFloor === f ? 'bg-odoo-purple text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+            }"
+          >
+            ${f}
+          </button>
+        `)
+        .join('');
+
+      const visibleTables = erpState.tables.filter(t => activeFloor === 'All Floors' || t.floor === activeFloor);
+      const statusBorder = {
+        free: 'border-emerald-500 bg-white',
+        occupied: 'border-chilly-red bg-red-50/60',
+        billing: 'border-amber-500 bg-amber-50/70',
+        reserved: 'border-sky-500 bg-sky-50/70',
+        cleaning: 'border-purple-500 bg-purple-50/70'
+      };
+      const statusDot = {
+        free: 'bg-emerald-500',
+        occupied: 'bg-chilly-red',
+        billing: 'bg-amber-500',
+        reserved: 'bg-sky-500',
+        cleaning: 'bg-purple-500'
+      };
+
+      gridEl.innerHTML = visibleTables
+        .map(t => {
+          const cart = erpState.activeCarts[t.id];
+          const itemCount = cart ? cart.items.reduce((s, i) => s + i.qty, 0) : 0;
+          const total = cart ? computeCartTotals(cart).grandTotal : 0;
+
+          return `
+            <div
+              onclick="openTableOrder('${t.id}')"
+              class="cursor-pointer rounded-2xl border-2 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between min-h-[135px] ${statusBorder[t.status] || statusBorder.free}"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-base font-black text-gray-900">${t.id}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-white border border-gray-200">
+                  <span class="w-2 h-2 rounded-full ${statusDot[t.status]}"></span>
+                  ${t.status}
+                </span>
+              </div>
+              <div class="my-2 text-xs text-gray-600">
+                <div>${t.floor} • ${t.seats} Seats</div>
+                ${itemCount > 0 ? `<div class="font-extrabold text-gray-900 mt-1">${itemCount} items • Rs. ${total}</div>` : `<div class="text-gray-400 mt-1">Tap to open order</div>`}
+              </div>
+              <div class="flex justify-end">
+                <span class="text-[11px] font-bold text-odoo-purple">Open POS →</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openTableOrder(tableId) {
+      activeTableId = tableId;
+      if (!erpState.activeCarts[tableId]) {
+        erpState.activeCarts[tableId] = {
+          orderRef: 'ORD-' + Math.floor(1050 + Math.random() * 8900),
+          tableId,
+          guests: 2,
+          customerId: '',
+          deliveryZone: tableId === 'TAKEAWAY' ? 'kakarvitta' : 'dinein',
+          otherKm: 3,
+          note: '',
+          items: []
+        };
+      }
+      selectedLineIdx = 0;
+      posNumpadBuffer = '';
+      switchErpModule('pos');
+    }
+
+    // =========================================================================
+    // 8. ODOO SPLIT-SCREEN POS REGISTER & MECHINAGAR DELIVERY CALCULATION
+    // =========================================================================
+    function getDeliveryZoneEntry(code) {
+      if (!code) return erpState.deliveryZones.dinein;
+      const lower = String(code).toLowerCase();
+      return erpState.deliveryZones[code] || erpState.deliveryZones[lower] || erpState.deliveryZones.dinein;
+    }
+
+    function computeCartTotals(cart) {
+      const subtotal = cart.items.reduce((sum, line) => {
+        const gross = line.price * line.qty;
+        const net = gross * (1 - (line.disc || 0) / 100);
+        return sum + Math.round(net);
+      }, 0);
+
+      const zone = getDeliveryZoneEntry(cart.deliveryZone);
+      let deliveryFee = 0;
+      let deliveryLabel = 'Rs. 0 (Dine-In)';
+
+      if (zone.code === 'kakarvitta') {
+        deliveryFee = subtotal >= (zone.freeAbove || 500) ? 0 : zone.fee;
+        deliveryLabel = deliveryFee === 0 ? 'FREE (Kakarvitta 500+)' : `Rs. ${deliveryFee} (Kakarvitta)`;
+      } else if (zone.code === 'others') {
+        const km = Math.max(1, Number(cart.otherKm) || 3);
+        deliveryFee = Math.round(km * (zone.fee || 20));
+        deliveryLabel = `Rs. ${deliveryFee} (${km} km @ Rs. ${zone.fee}/km)`;
+      } else if (zone.code !== 'dinein') {
+        deliveryFee = Number(zone.fee) || 0;
+        deliveryLabel = `Rs. ${deliveryFee} (${zone.name})`;
+      }
+
+      const vatAmt = Math.round((subtotal * (erpState.settings.vatPercent || 0)) / 100);
+      const grandTotal = subtotal + deliveryFee + vatAmt;
+
+      return { subtotal, deliveryFee, deliveryLabel, vatAmt, grandTotal };
+    }
+
+    function renderPosWorkspace() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart) return;
+
+      document.getElementById('pos-ticket-badge').textContent = activeTableId;
+      document.getElementById('pos-order-id-label').textContent = '#' + cart.orderRef;
+      document.getElementById('pos-guest-count').value = cart.guests || 2;
+
+      // Populate CRM customers dropdown
+      const custSelect = document.getElementById('pos-customer-select');
+      custSelect.innerHTML =
+        `<option value="">Walk-in Customer</option>` +
+        erpState.customers
+          .map(c => `<option value="${c.id}" ${cart.customerId === c.id ? 'selected' : ''}>${escapeHtml(c.name)} (${c.phone})</option>`)
+          .join('');
+
+      document.getElementById('pos-delivery-zone').value = cart.deliveryZone || 'dinein';
+      const otherRow = document.getElementById('pos-other-distance-row');
+      if (cart.deliveryZone === 'others') {
+        otherRow.classList.remove('hidden');
+        document.getElementById('pos-other-km').value = cart.otherKm || 3;
+      } else {
+        otherRow.classList.add('hidden');
+      }
+
+      // Restrict Payment button for Waiter role
+      const payBtn = document.getElementById('btn-pos-payment');
+      const paySub = document.getElementById('pos-pay-btn-sub');
+      if (currentStaff && currentStaff.role === 'WAITER') {
+        paySub.textContent = 'Cashier/Owner';
+      } else {
+        paySub.textContent = 'Settle Bill';
+      }
+
+      renderPosCategoryPills();
+      renderPosProductsGrid();
+      renderPosTicket();
+    }
+
+    function renderPosCategoryPills() {
+      const box = document.getElementById('pos-category-pills');
+      if (!box) return;
+      const cats = ['All', ...new Set(erpState.menuItems.map(m => m.category))];
+      box.innerHTML = cats
+        .map(c => `
+          <button
+            type="button"
+            onclick="activePosCategory='${c}'; renderPosCategoryPills(); renderPosProductsGrid();"
+            class="px-3 py-1 rounded-full text-xs font-extrabold whitespace-nowrap transition ${
+              activePosCategory === c ? 'bg-odoo-purple text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+            }"
+          >
+            ${c}
+          </button>
+        `)
+        .join('');
+    }
+
+    function renderPosProductsGrid() {
+      const grid = document.getElementById('pos-products-grid');
+      if (!grid) return;
+      const q = (document.getElementById('pos-product-search')?.value || '').trim().toLowerCase();
+
+      const items = erpState.menuItems.filter(m => {
+        const matchCat = activePosCategory === 'All' || m.category === activePosCategory;
+        const matchQ = !q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = items
+        .map(item => `
+          <button
+            type="button"
+            ${item.available ? `onclick="addItemToPosCart('${item.id}')"` : 'disabled'}
+            class="bg-white rounded-xl border border-odoo-border p-3 text-left flex flex-col justify-between shadow-2xs hover:border-odoo-purple transition ${
+              item.available ? '' : 'opacity-45 cursor-not-allowed'
+            }"
+          >
+            <div class="flex items-start justify-between gap-1">
+              <span class="text-2xl">${item.emoji}</span>
+              <span class="diet-badge ${item.veg ? 'diet-veg' : 'diet-nonveg'}"></span>
+            </div>
+            <div class="mt-2">
+              <div class="text-xs font-extrabold text-gray-900 line-clamp-2 leading-snug">${escapeHtml(item.name)}</div>
+              <div class="mt-1.5 flex items-center justify-between">
+                <span class="text-xs font-black text-odoo-purple">Rs. ${item.price}</span>
+                ${!item.available ? `<span class="text-[9px] font-bold text-red-600 uppercase">86 Out</span>` : ''}
+              </div>
+            </div>
+          </button>
+        `)
+        .join('');
+    }
+
+    function addItemToPosCart(itemId) {
+      const product = erpState.menuItems.find(m => m.id === itemId);
+      const cart = erpState.activeCarts[activeTableId];
+      if (!product || !cart) return;
+
+      const existingIdx = cart.items.findIndex(l => l.id === itemId && (l.disc || 0) === 0);
+      if (existingIdx >= 0) {
+        cart.items[existingIdx].qty += 1;
+        selectedLineIdx = existingIdx;
+      } else {
+        cart.items.push({ id: product.id, name: product.name, price: product.price, qty: 1, disc: 0 });
+        selectedLineIdx = cart.items.length - 1;
+      }
+
+      const table = erpState.tables.find(t => t.id === activeTableId);
+      if (table && table.status === 'free') table.status = 'occupied';
+
+      posNumpadBuffer = '';
+      saveErpState();
+      renderPosTicket();
+    }
+
+    function renderPosTicket() {
+      const cart = erpState.activeCarts[activeTableId];
+      const listEl = document.getElementById('pos-cart-items');
+      const totalsEl = document.getElementById('pos-totals-box');
+      if (!cart || !listEl || !totalsEl) return;
+
+      if (cart.deliveryZone === 'others') {
+        cart.otherKm = Number(document.getElementById('pos-other-km')?.value || 3);
+      }
+
+      if (cart.items.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 text-center text-gray-400 text-xs">
+            <div class="text-2xl mb-1">🧾</div>
+            <div>Ticket is empty. Tap products on the right to add.</div>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = cart.items
+          .map((line, idx) => {
+            const isSelected = idx === selectedLineIdx;
+            const lineTotal = Math.round(line.price * line.qty * (1 - (line.disc || 0) / 100));
+            return `
+              <div
+                onclick="selectedLineIdx=${idx}; posNumpadBuffer=''; renderPosTicket();"
+                class="px-3.5 py-2 cursor-pointer flex items-center justify-between gap-2 text-xs transition ${
+                  isSelected ? 'bg-odoo-purpleLight border-l-4 border-odoo-purple' : 'hover:bg-gray-50'
+                }"
+              >
+                <div class="min-w-0">
+                  <div class="font-extrabold text-gray-900 truncate">${escapeHtml(line.name)}</div>
+                  <div class="text-[11px] text-gray-500">
+                    <strong class="text-gray-800">${line.qty}</strong> × Rs. ${line.price}
+                    ${line.disc ? `<span class="ml-1 text-emerald-700 font-bold">(-${line.disc}% disc)</span>` : ''}
+                  </div>
+                </div>
+                <div class="font-black text-gray-900 shrink-0">Rs. ${lineTotal}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      const totals = computeCartTotals(cart);
+      totalsEl.innerHTML = `
+        ${cart.note ? `<div class="text-[11px] text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200 mb-1">📝 ${escapeHtml(cart.note)}</div>` : ''}
+        <div class="flex justify-between text-gray-600"><span>Subtotal</span><span class="font-bold">Rs. ${totals.subtotal}</span></div>
+        <div class="flex justify-between text-gray-600"><span>Delivery</span><span class="font-bold">${totals.deliveryLabel}</span></div>
+        ${totals.vatAmt > 0 ? `<div class="flex justify-between text-gray-600"><span>VAT (${erpState.settings.vatPercent}%)</span><span class="font-bold">Rs. ${totals.vatAmt}</span></div>` : ''}
+        <div class="flex justify-between text-sm font-black text-gray-900 pt-1 border-t border-gray-200">
+          <span>Total</span>
+          <span class="text-odoo-purple">Rs. ${totals.grandTotal}</span>
+        </div>
+      `;
+    }
+
+    function setPosNumpadMode(mode) {
+      if ((mode === 'disc' || mode === 'price') && currentStaff && !currentStaff.canDiscountOrVoid && !isOwnerUser()) {
+        requestOwnerElevation(
+          `Changing ${mode === 'disc' ? 'Discounts' : 'Item Prices'} requires Owner authorization for Login #${currentStaff.loginNumber}.`,
+          () => applyNumpadModeSwitch(mode)
+        );
+        return;
+      }
+      applyNumpadModeSwitch(mode);
+    }
+
+    function applyNumpadModeSwitch(mode) {
+      posNumpadMode = mode;
+      posNumpadBuffer = '';
+      ['qty', 'disc', 'price'].forEach(m => {
+        const btn = document.getElementById(`numpad-mode-${m}`);
+        if (!btn) return;
+        btn.className =
+          m === mode
+            ? 'py-2 rounded bg-odoo-purple text-white border border-odoo-purple'
+            : 'py-2 rounded bg-white hover:bg-gray-50 border border-gray-300 text-gray-700';
+      });
+    }
+
+    function posNumpadInput(digit) {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart || !cart.items[selectedLineIdx]) return;
+      posNumpadBuffer += digit;
+      const val = Number(posNumpadBuffer);
+      const line = cart.items[selectedLineIdx];
+
+      if (posNumpadMode === 'qty') {
+        line.qty = Math.max(1, val);
+      } else if (posNumpadMode === 'disc') {
+        line.disc = Math.min(100, Math.max(0, val));
+      } else if (posNumpadMode === 'price') {
+        line.price = Math.max(0, val);
+      }
+      saveErpState();
+      renderPosTicket();
+    }
+
+    function posNumpadBackspace() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart || !cart.items[selectedLineIdx]) return;
+      posNumpadBuffer = posNumpadBuffer.slice(0, -1);
+      const val = posNumpadBuffer ? Number(posNumpadBuffer) : 1;
+      const line = cart.items[selectedLineIdx];
+      if (posNumpadMode === 'qty') line.qty = Math.max(1, val);
+      if (posNumpadMode === 'disc') line.disc = posNumpadBuffer ? Math.min(100, val) : 0;
+      if (posNumpadMode === 'price' && posNumpadBuffer) line.price = val;
+      saveErpState();
+      renderPosTicket();
+    }
+
+    function posNumpadResetBuffer() {
+      posNumpadBuffer = '';
+      showToast('Numpad buffer cleared.', 'info');
+    }
+
+    function posNumpadClearLine() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart || !cart.items[selectedLineIdx]) return;
+      if (!currentStaff.canDiscountOrVoid && !isOwnerUser()) {
+        requestOwnerElevation(`Voiding an item line requires Owner PIN for Login #${currentStaff.loginNumber}.`, () => {
+          cart.items.splice(selectedLineIdx, 1);
+          selectedLineIdx = Math.max(0, selectedLineIdx - 1);
+          saveErpState();
+          renderPosTicket();
+        });
+        return;
+      }
+      cart.items.splice(selectedLineIdx, 1);
+      selectedLineIdx = Math.max(0, selectedLineIdx - 1);
+      saveErpState();
+      renderPosTicket();
+    }
+
+    function handlePosCustomerChange() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart) return;
+      cart.customerId = document.getElementById('pos-customer-select').value;
+      const cust = erpState.customers.find(c => c.id === cart.customerId);
+      if (cust && cust.zone) {
+        cart.deliveryZone = cust.zone;
+        document.getElementById('pos-delivery-zone').value = cust.zone;
+      }
+      saveErpState();
+      renderPosWorkspace();
+    }
+
+    function handlePosDeliveryZoneChange() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart) return;
+      cart.deliveryZone = document.getElementById('pos-delivery-zone').value;
+      saveErpState();
+      renderPosWorkspace();
+    }
+
+    function updateCurrentOrderMeta() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart) return;
+      cart.guests = Number(document.getElementById('pos-guest-count').value || 2);
+      saveErpState();
+    }
+
+    function openOrderNoteModal() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart) return;
+      const presets = ['Extra Spicy 🌶️', 'Less Spicy', 'No Onion / Garlic', 'Pack Takeaway'];
+      const next = (cart.note ? cart.note + ' | ' : '') + presets[Math.floor(Math.random() * presets.length)];
+      cart.note = next;
+      saveErpState();
+      renderPosTicket();
+      showToast('Kitchen note added to order ticket.', 'success');
+    }
+
+    function openDiscountModal() {
+      setPosNumpadMode('disc');
+      showToast('Numpad switched to % Disc mode. Type discount % on keypad.', 'info');
+    }
+
+    function sendOrderToKitchen() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart || cart.items.length === 0) {
+        showToast('Add items before sending KOT to kitchen.', 'error');
+        return;
+      }
+
+      const kotId = 'KOT-' + Math.floor(200 + Math.random() * 799);
+      const zone = getDeliveryZoneEntry(cart.deliveryZone);
+      erpState.kdsTickets.unshift({
+        kotId,
+        orderRef: cart.orderRef,
+        tableOrZone: cart.deliveryZone === 'dinein' ? `Table ${activeTableId}` : `${zone.name} (${activeTableId})`,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        status: 'cooking',
+        waiter: `${currentStaff.name} (#${currentStaff.loginNumber})`,
+        note: cart.note || '',
+        items: cart.items.map(i => ({ name: i.name, qty: i.qty }))
+      });
+
+      logAudit(`Fired ${kotId} for ${cart.orderRef}`);
+      saveErpState();
+      showToast(`Sent ${kotId} to Kitchen Preparation Display!`, 'success');
+    }
+
+    // =========================================================================
+    // 9. PAYMENT VALIDATION & THERMAL RECEIPT PRINTING
+    // =========================================================================
+    function openPaymentScreenModal() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart || cart.items.length === 0) {
+        showToast('Cart is empty. Add items before payment.', 'error');
+        return;
+      }
+
+      if (currentStaff && currentStaff.role === 'WAITER') {
+        requestOwnerElevation(
+          `Waiter Login #${currentStaff.loginNumber} cannot settle bills directly. Enter Owner PIN or switch to Cashier/Owner.`,
+          () => showPaymentModalUi()
+        );
+        return;
+      }
+
+      showPaymentModalUi();
+    }
+
+    function showPaymentModalUi() {
+      const cart = erpState.activeCarts[activeTableId];
+      const totals = computeCartTotals(cart);
+
+      document.getElementById('pay-modal-subtitle').textContent = `${cart.orderRef} • ${activeTableId}`;
+      document.getElementById('pay-due-amount').textContent = `Rs. ${totals.grandTotal}`;
+      document.getElementById('pay-tendered-input').value = totals.grandTotal;
+      selectPaymentJournal('Cash');
+      updatePaymentChangeDisplay();
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.add('hidden');
+    }
+
+    function selectPaymentJournal(journal) {
+      selectedPaymentJournal = journal;
+      document.querySelectorAll('.pay-journal-btn').forEach(btn => {
+        btn.className = 'pay-journal-btn w-full p-3 rounded-lg border border-gray-200 hover:bg-gray-50 text-left font-bold text-xs flex items-center justify-between';
+      });
+      const activeBtn = document.getElementById(`pay-journal-${journal}`);
+      if (activeBtn) {
+        activeBtn.className = 'pay-journal-btn w-full p-3 rounded-lg border-2 border-odoo-purple bg-odoo-purpleLight text-left font-bold text-xs flex items-center justify-between';
+      }
+
+      const qrBox = document.getElementById('pay-qr-preview');
+      const qrContainer = document.getElementById('fonepay-qrcode-box');
+      if (journal === 'Fonepay QR') {
+        qrBox.classList.remove('hidden');
+        qrContainer.innerHTML = '';
+        const cart = erpState.activeCarts[activeTableId];
+        const totals = computeCartTotals(cart);
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(qrContainer, {
+            text: `FONEPAY|HOTCHILLY|${cart.orderRef}|NPR:${totals.grandTotal}`,
+            width: 110,
+            height: 110
+          });
+        }
+      } else {
+        qrBox.classList.add('hidden');
+      }
+    }
+
+    function updatePaymentChangeDisplay() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart) return;
+      const totals = computeCartTotals(cart);
+      const tendered = Number(document.getElementById('pay-tendered-input').value || 0);
+      const change = Math.max(0, tendered - totals.grandTotal);
+      document.getElementById('pay-change-amount').textContent = `Rs. ${change}`;
+    }
+
+    function validateAndCompleteOrder() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart) return;
+      const totals = computeCartTotals(cart);
+      const zone = getDeliveryZoneEntry(cart.deliveryZone);
+      const cust = erpState.customers.find(c => c.id === cart.customerId);
+      const todayIso = getRelativeIsoDate(0);
+
+      const completed = {
+        orderRef: cart.orderRef,
+        dateIso: todayIso,
+        timestamp: todayIso + ', ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        tableOrZone: cart.deliveryZone === 'dinein' ? `Table ${activeTableId}` : `${zone.name} (Delivery)`,
+        customerPhone: cust ? cust.phone : '',
+        staffName: `${currentStaff.name} (#${currentStaff.loginNumber})`,
+        paymentMethod: selectedPaymentJournal,
+        subtotal: totals.subtotal,
+        deliveryFee: totals.deliveryFee,
+        total: totals.grandTotal,
+        status: 'Paid',
+        source: 'POS',
+        items: JSON.parse(JSON.stringify(cart.items))
+      };
+
+      erpState.completedOrders.unshift(completed);
+
+      // Update customer loyalty or credit if selected
+      if (cust) {
+        cust.points += Math.floor(totals.grandTotal / 10);
+        if (selectedPaymentJournal === 'Customer Credit') {
+          cust.creditDue += totals.grandTotal;
+        }
+      }
+
+      // Free table
+      const table = erpState.tables.find(t => t.id === activeTableId);
+      if (table) table.status = 'free';
+      delete erpState.activeCarts[activeTableId];
+
+      logAudit(`Validated payment Rs. ${totals.grandTotal} (${selectedPaymentJournal}) for ${completed.orderRef}`);
+      saveErpState();
+      closePaymentModal();
+      printThermalReceipt(completed);
+      showToast(`Order ${completed.orderRef} validated!`, 'success');
+      switchErpModule('floor');
+    }
+
+    function printProformaSlip() {
+      const cart = erpState.activeCarts[activeTableId];
+      if (!cart || cart.items.length === 0) return;
+      const totals = computeCartTotals(cart);
+      printThermalReceipt({
+        orderRef: cart.orderRef + ' (PROFORMA)',
+        timestamp: new Date().toLocaleString(),
+        tableOrZone: activeTableId,
+        staffName: `${currentStaff.name} (#${currentStaff.loginNumber})`,
+        paymentMethod: 'UNPAID BILL',
+        subtotal: totals.subtotal,
+        deliveryFee: totals.deliveryFee,
+        total: totals.grandTotal,
+        items: cart.items
+      });
+    }
+
+    function printThermalReceipt(order) {
+      const area = document.getElementById('thermal-print-area');
+      if (!area) return;
+      area.innerHTML = `
+        <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <img src="${getActiveRestaurantLogo()}" style="width:52px; height:52px; margin:0 auto 4px auto; display:block; border-radius:50%; object-fit:cover;" />
+          <div style="font-weight:900; font-size:14px;">${escapeHtml(erpState.settings.restaurantName || 'HOT CHILLY RESTAURANT')}</div>
+          <div>${escapeHtml(erpState.settings.branch || 'Mechinagar 6 Kakarvitta, Jhapa')}</div>
+          <div>Odoo POS Receipt • ${order.orderRef}</div>
+        </div>
+        <div style="margin-bottom:6px;">
+          <div>Date: ${order.timestamp}</div>
+          <div>Zone/Table: ${order.tableOrZone}</div>
+          <div>Staff: ${order.staffName}</div>
+        </div>
+        <div style="border-top:1px dashed #000; border-bottom:1px dashed #000; padding:4px 0; margin-bottom:6px;">
+          ${order.items.map(i => `<div style="display:flex; justify-content:space-between;"><span>${i.qty}x ${i.name}</span><span>${i.price * i.qty}</span></div>`).join('')}
+        </div>
+        <div style="display:flex; justify-content:space-between;"><span>Subtotal:</span><span>Rs. ${order.subtotal}</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>Delivery:</span><span>Rs. ${order.deliveryFee}</span></div>
+        <div style="display:flex; justify-content:space-between; font-weight:900; font-size:14px; margin-top:4px;"><span>TOTAL:</span><span>Rs. ${order.total}</span></div>
+        <div style="margin-top:6px;">Payment: ${order.paymentMethod}</div>
+        <div style="text-align:center; margin-top:8px;">Thank you for dining with HOT CHILLY!</div>
+      `;
+      setTimeout(() => window.print(), 150);
+    }
+
+    function printZReportSlip() {
+      const totalRev = erpState.completedOrders.reduce((s, o) => s + o.total, 0);
+      printThermalReceipt({
+        orderRef: 'Z-REPORT-CLOSE',
+        timestamp: new Date().toLocaleString(),
+        tableOrZone: 'ALL REGISTERS',
+        staffName: `${currentStaff.name} (#${currentStaff.loginNumber})`,
+        paymentMethod: 'SHIFT SUMMARY',
+        subtotal: totalRev,
+        deliveryFee: 0,
+        total: totalRev,
+        items: erpState.completedOrders.map(o => ({ name: `${o.orderRef} (${o.paymentMethod})`, qty: 1, price: o.total }))
+      });
+    }
+
+    // =========================================================================
+    // 10. KDS, DELIVERY, ORDERS, INVENTORY, CRM, ACCOUNTING & STAFF MODULES
+    // =========================================================================
+    function renderKdsBoard() {
+      const grid = document.getElementById('kds-tickets-grid');
+      const pills = document.getElementById('kds-summary-pills');
+      if (!grid) return;
+
+      const cooking = erpState.kdsTickets.filter(t => t.status === 'cooking').length;
+      const ready = erpState.kdsTickets.filter(t => t.status === 'ready').length;
+      pills.innerHTML = `
+        <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900">🔥 Cooking: ${cooking}</span>
+        <span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-900">✅ Ready: ${ready}</span>
+      `;
+
+      grid.innerHTML = erpState.kdsTickets
+        .map((kot, idx) => `
+          <div class="bg-white rounded-xl border-2 ${kot.status === 'ready' ? 'border-emerald-500' : 'border-amber-500'} p-4 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+                <span class="font-black text-sm text-gray-900">${kot.kotId} • ${kot.tableOrZone}</span>
+                <span class="text-xs font-mono text-gray-500">${kot.time}</span>
+              </div>
+              <div class="text-[11px] text-gray-500 mt-1">By ${escapeHtml(kot.waiter)}</div>
+              ${kot.note ? `<div class="mt-2 p-2 rounded bg-amber-50 text-amber-900 text-xs font-bold">📝 ${escapeHtml(kot.note)}</div>` : ''}
+              <ul class="mt-3 space-y-1.5 text-xs font-bold text-gray-800">
+                ${kot.items.map(i => `<li class="flex justify-between"><span>${escapeHtml(i.name)}</span><span class="px-2 py-0.5 rounded bg-gray-100">×${i.qty}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="mt-4 pt-2 border-t border-gray-100 flex gap-2">
+              <button type="button" onclick="erpState.kdsTickets[${idx}].status='ready'; saveErpState(); renderKdsBoard();" class="flex-1 py-2 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+                Mark Ready
+              </button>
+              <button type="button" onclick="erpState.kdsTickets.splice(${idx},1); saveErpState(); renderKdsBoard();" class="px-3 py-2 rounded bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700">
+                Clear
+              </button>
+            </div>
+          </div>
+        `)
+        .join('');
+    }
+
+    function renderDeliveryModule() {
+      const listEl = document.getElementById('delivery-orders-list');
+      const tariffEl = document.getElementById('delivery-zone-tariff-list');
+      if (!listEl || !tariffEl) return;
+
+      const deliveries = erpState.completedOrders.filter(o => o.tableOrZone.includes('Delivery'));
+      listEl.innerHTML = deliveries.length
+        ? deliveries
+            .map(d => `
+              <div class="p-3 rounded-lg border border-gray-200 flex items-center justify-between text-xs">
+                <div>
+                  <div class="font-black text-gray-900">${d.orderRef} • ${escapeHtml(d.tableOrZone)}</div>
+                  <div class="text-gray-500">${d.timestamp} • ${d.paymentMethod} • Fee: Rs. ${d.deliveryFee}</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-black text-odoo-purple">Rs. ${d.total}</div>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Out / Delivered</span>
+                </div>
+              </div>
+            `)
+            .join('')
+        : `<div class="text-xs text-gray-400 py-6 text-center">No delivery orders yet.</div>`;
+
+      tariffEl.innerHTML = Object.values(erpState.deliveryZones)
+        .filter(z => z.code !== 'dinein')
+        .map(z => `
+          <div class="py-2 flex items-center justify-between">
+            <span class="font-bold text-gray-800">${escapeHtml(z.name)}</span>
+            <span class="font-mono font-extrabold text-odoo-purple">
+              ${z.code === 'kakarvitta' ? 'Rs. 50 (FREE 500+)' : z.perKm ? `Rs. ${z.fee}/km` : `Rs. ${z.fee}`}
+            </span>
+          </div>
+        `)
+        .join('');
+    }
+
+    function openNewDeliveryModal() {
+      openTableOrder('DELIVERY-' + Math.floor(10 + Math.random() * 89));
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById('orders-table-body');
+      const noteEl = document.getElementById('orders-access-note');
+      if (!tbody) return;
+
+      const canVoid = isOwnerUser() || (currentStaff && currentStaff.canDiscountOrVoid);
+      noteEl.textContent = canVoid ? 'Owner / Authorized Void Rights Active' : 'Limited Staff View (Void requires Owner PIN)';
+
+      tbody.innerHTML = erpState.completedOrders
+        .map((o, idx) => `
+          <tr class="hover:bg-gray-50">
+            <td class="p-3 font-mono font-bold text-odoo-purple">${o.orderRef}</td>
+            <td class="p-3 text-gray-600">${o.timestamp}</td>
+            <td class="p-3 font-semibold">${escapeHtml(o.tableOrZone)}</td>
+            <td class="p-3">${escapeHtml(o.staffName)}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded bg-gray-100 font-bold">${o.paymentMethod}</span></td>
+            <td class="p-3 text-right font-black">Rs. ${o.total}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">${o.status}</span></td>
+            <td class="p-3 text-right space-x-1">
+              <button type="button" onclick="printThermalReceipt(erpState.completedOrders[${idx}])" class="px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 font-bold">🖨️</button>
+              <button type="button" onclick="voidCompletedOrder(${idx})" class="px-2 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 font-bold">Void</button>
+            </td>
+          </tr>
+        `)
+        .join('');
+    }
+
+    function voidCompletedOrder(idx) {
+      if (!isOwnerUser() && (!currentStaff || !currentStaff.canDiscountOrVoid)) {
+        requestOwnerElevation(`Voiding completed invoice ${erpState.completedOrders[idx].orderRef} requires Owner PIN.`, () => {
+          performOrderVoid(idx);
+        });
+        return;
+      }
+      performOrderVoid(idx);
+    }
+
+    function performOrderVoid(idx) {
+      const removed = erpState.completedOrders.splice(idx, 1)[0];
+      if (removed) logAudit(`Voided invoice ${removed.orderRef} (Rs. ${removed.total})`);
+      saveErpState();
+      renderOrdersTable();
+      showToast(`Invoice ${removed.orderRef} voided.`, 'info');
+    }
+
+    function renderInventoryTable() {
+      const tbody = document.getElementById('inventory-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = erpState.inventory
+        .map((item, idx) => {
+          const isLow = item.qty <= item.min;
+          return `
+            <tr class="hover:bg-gray-50">
+              <td class="p-3 font-mono font-bold">${item.sku}</td>
+              <td class="p-3 font-bold text-gray-900">${escapeHtml(item.name)}</td>
+              <td class="p-3 text-gray-600">${item.category}</td>
+              <td class="p-3 text-right font-black">${item.qty} ${item.unit}</td>
+              <td class="p-3 text-right text-gray-500">${item.min} ${item.unit}</td>
+              <td class="p-3">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                  isLow ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'
+                }">
+                  ${isLow ? 'LOW STOCK' : 'IN STOCK'}
+                </span>
+              </td>
+              <td class="p-3 text-right space-x-1">
+                <button type="button" onclick="erpState.inventory[${idx}].qty = Math.max(0, erpState.inventory[${idx}].qty - 1); saveErpState(); renderInventoryTable();" class="px-2 py-0.5 rounded bg-gray-100 font-bold">−1</button>
+                <button type="button" onclick="erpState.inventory[${idx}].qty += 5; saveErpState(); renderInventoryTable();" class="px-2 py-0.5 rounded bg-odoo-teal text-white font-bold">+5</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function restockAllLowItems() {
+      erpState.inventory.forEach(i => {
+        if (i.qty <= i.min) i.qty += 15;
+      });
+      logAudit('Replenished all low-stock kitchen items');
+      saveErpState();
+      renderInventoryTable();
+      showToast('All low-stock items replenished (+15 units).', 'success');
+    }
+
+    function renderCrmModule() {
+      const grid = document.getElementById('crm-customers-grid');
+      if (!grid) return;
+      grid.innerHTML = erpState.customers
+        .map(c => `
+          <div class="p-4 rounded-xl border border-gray-200 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-sm text-gray-900">${escapeHtml(c.name)}</span>
+              <span class="px-2 py-0.5 rounded bg-odoo-purpleLight text-odoo-purple font-extrabold">${c.points} pts</span>
+            </div>
+            <div class="text-gray-600">📞 ${escapeHtml(c.phone)} • Zone: <strong class="uppercase">${escapeHtml(c.zone)}</strong></div>
+            <div class="pt-1 flex items-center justify-between border-t border-gray-100">
+              <span class="text-gray-500">Khata Credit Due:</span>
+              <span class="font-black ${c.creditDue > 0 ? 'text-red-600' : 'text-emerald-600'}">Rs. ${c.creditDue}</span>
+            </div>
+          </div>
+        `)
+        .join('');
+    }
+
+    function openNewCustomerModal() {
+      const newNum = erpState.customers.length + 1;
+      erpState.customers.push({
+        id: 'CUST-0' + newNum,
+        name: 'Mechinagar Guest #' + newNum,
+        phone: '980000000' + newNum,
+        zone: 'kakarvitta',
+        points: 50,
+        creditDue: 0
+      });
+      saveErpState();
+      renderCrmModule();
+      showToast('Added new CRM loyalty customer profile.', 'success');
+    }
+
+    function renderAccountingModule() {
+      const kpiEl = document.getElementById('accounting-kpi-cards');
+      const journalEl = document.getElementById('accounting-journal-breakdown');
+      const dailySummaryEl = document.getElementById('datewise-daily-summary');
+      const tbodyEl = document.getElementById('datewise-sales-tbody');
+      const itemsSoldTbody = document.getElementById('items-sold-tbody');
+      const itemsSoldBadge = document.getElementById('items-sold-total-badge');
+      const catBreakdownEl = document.getElementById('accounting-category-breakdown');
+      const staffBreakdownEl = document.getElementById('accounting-staff-breakdown');
+      if (!kpiEl || !journalEl) return;
+
+      const fromDate = document.getElementById('sales-date-from')?.value || '';
+      const toDate = document.getElementById('sales-date-to')?.value || '';
+
+      const filteredOrders = erpState.completedOrders.filter(o => {
+        const d = o.dateIso || getRelativeIsoDate(0);
+        if (fromDate && d < fromDate) return false;
+        if (toDate && d > toDate) return false;
+        return true;
+      });
+
+      const grossSales = filteredOrders.reduce((s, o) => s + o.total, 0);
+      const deliveryTotal = filteredOrders.reduce((s, o) => s + o.deliveryFee, 0);
+      const orderCount = filteredOrders.length;
+      const totalUnitsSold = filteredOrders.reduce(
+        (sum, o) => sum + (o.items || []).reduce((s2, i) => s2 + (Number(i.qty) || 0), 0),
+        0
+      );
+
+      kpiEl.innerHTML = `
+        <div class="bg-white border border-odoo-border rounded-lg p-4"><div class="text-xs text-gray-500 font-bold">Total Sales Revenue</div><div class="text-2xl font-black text-odoo-purple mt-1">Rs. ${grossSales}</div></div>
+        <div class="bg-white border border-odoo-border rounded-lg p-4"><div class="text-xs text-gray-500 font-bold">Total Dishes / Units Sold</div><div class="text-2xl font-black text-emerald-700 mt-1">${totalUnitsSold} items</div></div>
+        <div class="bg-white border border-odoo-border rounded-lg p-4"><div class="text-xs text-gray-500 font-bold">Completed Invoices</div><div class="text-2xl font-black text-gray-900 mt-1">${orderCount}</div></div>
+        <div class="bg-white border border-odoo-border rounded-lg p-4"><div class="text-xs text-gray-500 font-bold">Delivery Fees Collected</div><div class="text-2xl font-black text-amber-600 mt-1">Rs. ${deliveryTotal}</div></div>
+      `;
+
+      // 1. Aggregate Product / Item-Wise Sold Quantities & Revenue
+      const itemMap = {};
+      const catMap = {};
+      filteredOrders.forEach(o => {
+        (o.items || []).forEach(line => {
+          const menuMeta = erpState.menuItems.find(m => m.name === line.name || m.id === line.id);
+          const category = menuMeta ? menuMeta.category : 'General';
+          const qty = Number(line.qty) || 0;
+          const lineRev = Math.round((Number(line.price) || 0) * qty * (1 - (Number(line.disc) || 0) / 100));
+
+          if (!itemMap[line.name]) {
+            itemMap[line.name] = {
+              name: line.name,
+              category,
+              unitPrice: Number(line.price) || 0,
+              qtySold: 0,
+              revenue: 0
+            };
+          }
+          itemMap[line.name].qtySold += qty;
+          itemMap[line.name].revenue += lineRev;
+
+          if (!catMap[category]) catMap[category] = { category, qty: 0, revenue: 0 };
+          catMap[category].qty += qty;
+          catMap[category].revenue += lineRev;
+        });
+      });
+
+      const itemsSoldList = Object.values(itemMap).sort((a, b) => b.qtySold - a.qtySold);
+      const totalItemRevenue = itemsSoldList.reduce((s, it) => s + it.revenue, 0);
+
+      if (itemsSoldBadge) {
+        itemsSoldBadge.textContent = `${totalUnitsSold} Total Units Sold`;
+      }
+
+      if (itemsSoldTbody) {
+        itemsSoldTbody.innerHTML = itemsSoldList.length
+          ? itemsSoldList
+              .map((it, idx) => {
+                const share = totalItemRevenue > 0 ? ((it.revenue / totalItemRevenue) * 100).toFixed(1) : '0.0';
+                return `
+                  <tr class="hover:bg-gray-50">
+                    <td class="p-2.5 font-mono font-bold text-gray-500">${idx + 1}</td>
+                    <td class="p-2.5 font-extrabold text-gray-900">${escapeHtml(it.name)}</td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-gray-100 font-semibold text-gray-700">${escapeHtml(it.category)}</span></td>
+                    <td class="p-2.5 text-right text-gray-600">Rs. ${it.unitPrice}</td>
+                    <td class="p-2.5 text-right font-black text-emerald-700">${it.qtySold}</td>
+                    <td class="p-2.5 text-right font-black text-odoo-purple">Rs. ${it.revenue}</td>
+                    <td class="p-2.5 text-right font-mono text-gray-600">${share}%</td>
+                  </tr>
+                `;
+              })
+              .join('')
+          : `<tr><td colspan="7" class="p-6 text-center text-gray-400">No items sold in the selected date range.</td></tr>`;
+      }
+
+      // 2. Group sales by Date (Date-Wise Aggregation)
+      const byDate = {};
+      filteredOrders.forEach(o => {
+        const d = o.dateIso || getRelativeIsoDate(0);
+        if (!byDate[d]) byDate[d] = { date: d, count: 0, total: 0 };
+        byDate[d].count += 1;
+        byDate[d].total += o.total;
+      });
+
+      const dailyList = Object.values(byDate).sort((a, b) => b.date.localeCompare(a.date));
+      if (dailySummaryEl) {
+        dailySummaryEl.innerHTML = dailyList.length
+          ? dailyList
+              .map(
+                day => `
+                <div onclick="document.getElementById('sales-date-from').value='${day.date}'; document.getElementById('sales-date-to').value='${day.date}'; renderAccountingModule();" class="cursor-pointer p-3 rounded-lg bg-odoo-purpleLight/60 hover:bg-odoo-purpleLight border border-odoo-purple/25 flex items-center justify-between">
+                  <div>
+                    <div class="font-mono font-black text-odoo-purple">${day.date}</div>
+                    <div class="text-[11px] text-gray-600">${day.count} order(s)</div>
+                  </div>
+                  <div class="text-sm font-black text-gray-900">Rs. ${day.total}</div>
+                </div>
+              `
+              )
+              .join('')
+          : `<div class="col-span-full text-gray-400 py-2">No sales records found for selected date range.</div>`;
+      }
+
+      if (tbodyEl) {
+        tbodyEl.innerHTML = filteredOrders.length
+          ? filteredOrders
+              .map(o => {
+                const itemsSummary = (o.items || []).map(i => `${i.qty}× ${i.name}`).join(', ');
+                return `
+                  <tr class="hover:bg-gray-50">
+                    <td class="p-2.5 font-mono font-bold text-gray-700 whitespace-nowrap">${o.dateIso || getRelativeIsoDate(0)}</td>
+                    <td class="p-2.5 font-mono font-black text-odoo-purple whitespace-nowrap">${o.orderRef} <span class="text-[10px] text-gray-400">(${o.source || 'POS'})</span></td>
+                    <td class="p-2.5 text-gray-700 max-w-xs truncate" title="${escapeHtml(itemsSummary)}">${escapeHtml(itemsSummary)}</td>
+                    <td class="p-2.5 font-semibold whitespace-nowrap">${escapeHtml(o.tableOrZone)}</td>
+                    <td class="p-2.5 whitespace-nowrap">${escapeHtml(o.staffName)}</td>
+                    <td class="p-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-gray-100 font-bold">${o.paymentMethod}</span></td>
+                    <td class="p-2.5 text-right whitespace-nowrap">Rs. ${o.deliveryFee}</td>
+                    <td class="p-2.5 text-right font-black text-gray-900 whitespace-nowrap">Rs. ${o.total}</td>
+                    <td class="p-2.5 text-right whitespace-nowrap">
+                      <button type="button" onclick="sendWhatsAppReceiptForOrder('${o.orderRef}')" class="px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold">
+                        📲 Send
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              })
+              .join('')
+          : `<tr><td colspan="9" class="p-6 text-center text-gray-400">No sales entries for the chosen dates.</td></tr>`;
+      }
+
+      // 3. Category Breakdown
+      if (catBreakdownEl) {
+        const cats = Object.values(catMap).sort((a, b) => b.revenue - a.revenue);
+        catBreakdownEl.innerHTML = cats.length
+          ? cats
+              .map(
+                c => `
+                <div class="p-3 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between">
+                  <div>
+                    <span class="font-extrabold text-gray-900">${escapeHtml(c.category)}</span>
+                    <span class="ml-2 text-gray-500">(${c.qty} items sold)</span>
+                  </div>
+                  <span class="font-black text-odoo-purple">Rs. ${c.revenue}</span>
+                </div>
+              `
+              )
+              .join('')
+          : `<div class="text-gray-400">No category sales data.</div>`;
+      }
+
+      // 4. Staff Sales Performance Breakdown
+      if (staffBreakdownEl) {
+        const staffMap = {};
+        filteredOrders.forEach(o => {
+          const key = o.staffName || 'Unknown';
+          if (!staffMap[key]) staffMap[key] = { staff: key, orders: 0, revenue: 0 };
+          staffMap[key].orders += 1;
+          staffMap[key].revenue += o.total;
+        });
+        const staffList = Object.values(staffMap).sort((a, b) => b.revenue - a.revenue);
+        staffBreakdownEl.innerHTML = staffList.length
+          ? staffList
+              .map(
+                st => `
+                <div class="p-3 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between">
+                  <div>
+                    <span class="font-extrabold text-gray-900">${escapeHtml(st.staff)}</span>
+                    <span class="ml-2 text-gray-500">(${st.orders} orders)</span>
+                  </div>
+                  <span class="font-black text-odoo-teal">Rs. ${st.revenue}</span>
+                </div>
+              `
+              )
+              .join('')
+          : `<div class="text-gray-400">No staff sales data.</div>`;
+      }
+
+      // 5. Payment Journal Breakdown
+      const journals = ['Cash', 'Fonepay QR', 'Card POS', 'Customer Credit'];
+      journalEl.innerHTML = journals
+        .map(j => {
+          const sum = filteredOrders.filter(o => o.paymentMethod === j).reduce((s, o) => s + o.total, 0);
+          return `
+            <div class="p-3.5 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between">
+              <span class="font-bold text-gray-800">${j}</span>
+              <span class="font-black text-gray-900">Rs. ${sum}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function switchReportSubTab(tab) {
+      activeReportSubTab = tab;
+      document.querySelectorAll('.report-subtab').forEach(btn => {
+        btn.className = 'report-subtab px-3 py-1.5 rounded bg-gray-100 text-gray-700';
+      });
+      const activeBtn = document.getElementById(`report-tab-${tab}`);
+      if (activeBtn) {
+        activeBtn.className = 'report-subtab px-3 py-1.5 rounded bg-odoo-purple text-white';
+      }
+      document.querySelectorAll('.report-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`report-panel-${tab}`);
+      if (panel) panel.classList.remove('hidden');
+    }
+
+    function setSalesFilterToday() {
+      const today = getRelativeIsoDate(0);
+      const fromEl = document.getElementById('sales-date-from');
+      const toEl = document.getElementById('sales-date-to');
+      if (fromEl) fromEl.value = today;
+      if (toEl) toEl.value = today;
+      renderAccountingModule();
+    }
+
+    function exportItemsSoldCsv() {
+      const fromDate = document.getElementById('sales-date-from')?.value || '';
+      const toDate = document.getElementById('sales-date-to')?.value || '';
+      const filteredOrders = erpState.completedOrders.filter(o => {
+        const d = o.dateIso || getRelativeIsoDate(0);
+        if (fromDate && d < fromDate) return false;
+        if (toDate && d > toDate) return false;
+        return true;
+      });
+
+      const itemMap = {};
+      filteredOrders.forEach(o => {
+        (o.items || []).forEach(line => {
+          const menuMeta = erpState.menuItems.find(m => m.name === line.name || m.id === line.id);
+          const category = menuMeta ? menuMeta.category : 'General';
+          const qty = Number(line.qty) || 0;
+          const rev = Math.round((Number(line.price) || 0) * qty);
+          if (!itemMap[line.name]) {
+            itemMap[line.name] = { name: line.name, category, unitPrice: Number(line.price) || 0, qtySold: 0, revenue: 0 };
+          }
+          itemMap[line.name].qtySold += qty;
+          itemMap[line.name].revenue += rev;
+        });
+      });
+
+      const rows = Object.values(itemMap).sort((a, b) => b.qtySold - a.qtySold);
+      const csvLines = [
+        ['DishName', 'Category', 'UnitPrice', 'QtySold', 'TotalRevenue'].join(','),
+        ...rows.map(r => [`"${r.name.replace(/"/g, '""')}"`, `"${r.category}"`, r.unitPrice, r.qtySold, r.revenue].join(','))
+      ];
+      const uri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvLines.join('\n'));
+      const a = document.createElement('a');
+      a.setAttribute('href', uri);
+      a.setAttribute('download', `hot_chilly_items_sold_${fromDate || 'all'}_to_${toDate || 'all'}.csv`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Exported ${rows.length} sold item records to CSV!`, 'success');
+    }
+
+    function resetSalesDateFilter() {
+      const fromEl = document.getElementById('sales-date-from');
+      const toEl = document.getElementById('sales-date-to');
+      if (fromEl) fromEl.value = '';
+      if (toEl) toEl.value = '';
+      renderAccountingModule();
+    }
+
+    function exportDateWiseSalesCsv() {
+      const fromDate = document.getElementById('sales-date-from')?.value || '';
+      const toDate = document.getElementById('sales-date-to')?.value || '';
+      const rows = erpState.completedOrders.filter(o => {
+        const d = o.dateIso || getRelativeIsoDate(0);
+        if (fromDate && d < fromDate) return false;
+        if (toDate && d > toDate) return false;
+        return true;
+      });
+
+      const header = ['Date', 'OrderRef', 'ZoneOrTable', 'Staff', 'PaymentMethod', 'Subtotal', 'DeliveryFee', 'GrandTotal'];
+      const csvLines = [
+        header.join(','),
+        ...rows.map(r =>
+          [
+            r.dateIso || getRelativeIsoDate(0),
+            r.orderRef,
+            `"${String(r.tableOrZone).replace(/"/g, '""')}"`,
+            `"${String(r.staffName).replace(/"/g, '""')}"`,
+            r.paymentMethod,
+            r.subtotal,
+            r.deliveryFee,
+            r.total
+          ].join(',')
+        )
+      ];
+
+      const uri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvLines.join('\n'));
+      const a = document.createElement('a');
+      a.setAttribute('href', uri);
+      a.setAttribute('download', `hot_chilly_sales_${fromDate || 'all'}_to_${toDate || 'all'}.csv`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Exported ${rows.length} date-wise sales records to CSV!`, 'success');
+    }
+
+    function sendWhatsAppReceiptForOrder(orderRef) {
+      const order = erpState.completedOrders.find(o => o.orderRef === orderRef);
+      if (!order) return;
+      const wa = erpState.settings.whatsappApi || {};
+      const targetPhone = (order.customerPhone || wa.businessPhone || '9779800000000').replace(/\D/g, '');
+      const itemsText = order.items.map(i => `• ${i.qty}x ${i.name} (Rs. ${i.price * i.qty})`).join('%0A');
+      const msg =
+        `*HOT CHILLY RESTAURANT — Receipt ${order.orderRef}*%0A` +
+        `Date: ${order.timestamp}%0A` +
+        `Location: ${order.tableOrZone}%0A` +
+        `${itemsText}%0A` +
+        `Delivery: Rs. ${order.deliveryFee}%0A` +
+        `*Total Paid: Rs. ${order.total}* (${order.paymentMethod})`;
+
+      logAudit(`Dispatched WhatsApp API receipt for ${order.orderRef} to +${targetPhone}`);
+      window.open(`https://wa.me/${targetPhone}?text=${msg}`, '_blank', 'noopener,noreferrer');
+      showToast(`WhatsApp receipt prepared for ${order.orderRef}!`, 'success');
+    }
+
+    // =========================================================================
+    // 11. STAFF LOGIN NUMBERS & OWNER ADMIN CONTROL CENTER
+    // =========================================================================
+    function renderStaffModule() {
+      const grid = document.getElementById('staff-directory-grid');
+      const addBtn = document.getElementById('btn-add-staff-employee');
+      if (!grid) return;
+
+      if (addBtn) {
+        addBtn.classList.toggle('hidden', !isOwnerUser());
+      }
+
+      grid.innerHTML = erpState.staffAccounts
+        .map(s => {
+          const isOwner = s.isOwner || s.role === 'OWNER';
+          return `
+            <div class="p-4 rounded-xl border ${isOwner ? 'border-amber-400 bg-amber-50/40' : 'border-gray-200 bg-white'} space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-sm font-black text-odoo-purple">Login #${escapeHtml(s.loginNumber)}</span>
+                <span class="px-2 py-0.5 rounded font-extrabold uppercase text-[10px] ${
+                  isOwner ? 'bg-amber-400 text-gray-950' : 'bg-gray-100 text-gray-700'
+                }">${escapeHtml(s.role)}</span>
+              </div>
+              <div class="text-sm font-black text-gray-900">${escapeHtml(s.name)}</div>
+              <div class="text-gray-600">
+                Access: <strong>${isOwner ? 'Full Owner Super-Admin (All 10 Apps)' : `Limited (${s.allowedModules.join(', ')})`}</strong>
+              </div>
+              <div class="pt-2 border-t border-gray-100 flex items-center justify-between">
+                <span class="text-emerald-700 font-bold">● ${s.clockedIn ? 'Clocked In (' + s.clockInTime + ')' : 'Off Shift'}</span>
+                ${
+                  isOwnerUser()
+                    ? `<button type="button" onclick="openEditStaffModal('${s.loginNumber}')" class="px-2.5 py-1 rounded bg-odoo-purple text-white font-bold">Edit Login #</button>`
+                    : `<span class="text-gray-400 font-semibold">View Only</span>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderAdminModule() {
+      switchAdminSubTab(activeAdminSubTab);
+    }
+
+    function switchAdminSubTab(tab) {
+      activeAdminSubTab = tab;
+      document.querySelectorAll('.admin-subtab').forEach(btn => {
+        btn.className = 'admin-subtab px-3 py-1.5 rounded bg-gray-100 text-gray-700';
+      });
+      const activeBtn = document.getElementById(`admin-tab-${tab}`);
+      if (activeBtn) {
+        activeBtn.className = 'admin-subtab px-3 py-1.5 rounded bg-odoo-purple text-white';
+      }
+
+      const container = document.getElementById('admin-subtab-content');
+      if (!container) return;
+
+      if (tab === 'staff_rbac') {
+        container.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-black text-gray-900">Individual Staff Login Numbers & Role Permissions (Confidential)</h4>
+              <p class="text-xs text-gray-500">Only the Owner can view or edit confidential Staff Login Numbers and PINs here.</p>
+            </div>
+            <button type="button" onclick="openAddStaffModal()" class="px-3 py-1.5 rounded bg-odoo-purple text-white text-xs font-extrabold">+ Create Staff Login #</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 border-b border-gray-200 uppercase font-extrabold text-gray-600">
+                <tr>
+                  <th class="p-2.5">Login #</th>
+                  <th class="p-2.5">PIN</th>
+                  <th class="p-2.5">Employee Name</th>
+                  <th class="p-2.5">Role</th>
+                  <th class="p-2.5">Permitted Odoo Apps</th>
+                  <th class="p-2.5">Disc/Void</th>
+                  <th class="p-2.5 text-right">Manage</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                ${erpState.staffAccounts
+                  .map(
+                    s => `
+                    <tr>
+                      <td class="p-2.5 font-mono font-black text-odoo-purple">#${escapeHtml(s.loginNumber)}</td>
+                      <td class="p-2.5 font-mono font-bold text-gray-600">•••• (${escapeHtml(s.pin)})</td>
+                      <td class="p-2.5 font-bold text-gray-900">${escapeHtml(s.name)}</td>
+                      <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-gray-100 font-extrabold">${escapeHtml(s.role)}</span></td>
+                      <td class="p-2.5 text-gray-600">${s.isOwner ? '<strong class="text-amber-700">ALL MODULES (OWNER)</strong>' : escapeHtml(s.allowedModules.join(', '))}</td>
+                      <td class="p-2.5">${s.isOwner || s.canDiscountOrVoid ? '✅ Yes' : '🔒 No'}</td>
+                      <td class="p-2.5 text-right space-x-1">
+                        <button type="button" onclick="openEditStaffModal('${s.loginNumber}')" class="px-2.5 py-1 rounded bg-odoo-teal text-white font-bold">Edit</button>
+                        ${!s.isOwner ? `<button type="button" onclick="deleteStaffAccount('${s.loginNumber}')" class="px-2 py-1 rounded bg-red-50 text-red-700 font-bold">Delete</button>` : ''}
+                      </td>
+                    </tr>
+                  `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === 'branding_whatsapp') {
+        const wa = erpState.settings.whatsappApi || {};
+        container.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+            <!-- Left 5 Cols: Custom Restaurant Logo Editor -->
+            <div class="lg:col-span-5 bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+              <h4 class="text-sm font-black text-gray-900">🖼️ Restaurant Logo & Brand Identity</h4>
+              <p class="text-gray-600">Upload a custom PNG/JPG/SVG logo or paste a logo URL. Updates Login, Top Bar, and Thermal Receipts immediately.</p>
+              <div class="flex items-center gap-4 bg-white p-3 rounded-xl border border-gray-200">
+                <img data-hc-logo src="${getActiveRestaurantLogo()}" alt="Active Logo" class="w-20 h-20 rounded-full object-cover border-2 border-odoo-purple bg-white p-0.5 shrink-0" />
+                <div class="space-y-2 flex-1">
+                  <label class="block font-bold text-gray-700">Upload New Logo File</label>
+                  <input type="file" accept="image/*" onchange="handleLogoFileUpload(this)" class="block w-full text-[11px] text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded file:border-0 file:font-bold file:bg-odoo-purple file:text-white hover:file:bg-odoo-purpleDark" />
+                  <button type="button" onclick="resetRestaurantLogoToDefault()" class="px-2.5 py-1 rounded bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">Restore Official Chili Logo</button>
+                </div>
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Restaurant Display Name</label>
+                <input type="text" value="${escapeHtml(erpState.settings.restaurantName)}" onchange="erpState.settings.restaurantName=this.value; saveErpState(); showToast('Restaurant name updated','success');" class="w-full px-3 py-2 rounded border border-gray-300 font-bold" />
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Branch Address</label>
+                <input type="text" value="${escapeHtml(erpState.settings.branch)}" onchange="erpState.settings.branch=this.value; saveErpState(); showToast('Branch address updated','success');" class="w-full px-3 py-2 rounded border border-gray-300 font-semibold" />
+              </div>
+            </div>
+
+            <!-- Right 7 Cols: WhatsApp Order Integration API -->
+            <div class="lg:col-span-7 bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="text-sm font-black text-gray-900">📲 WhatsApp Order Integration & Cloud API</h4>
+                  <p class="text-gray-600">Connect Meta WhatsApp Business Cloud API / Twilio / WATI to receive WhatsApp food orders directly into POS & Kitchen KDS.</p>
+                </div>
+                <label class="inline-flex items-center gap-1.5 font-extrabold text-emerald-700">
+                  <input id="wa-api-enabled" type="checkbox" ${wa.enabled ? 'checked' : ''} onchange="saveWhatsappApiConfig()" />
+                  <span>API Active</span>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">API Gateway Provider</label>
+                  <select id="wa-api-provider" onchange="saveWhatsappApiConfig()" class="w-full px-3 py-2 rounded border border-gray-300 font-bold bg-white">
+                    <option ${wa.provider === 'Meta WhatsApp Cloud API' ? 'selected' : ''}>Meta WhatsApp Cloud API</option>
+                    <option ${wa.provider === 'Twilio WhatsApp Business' ? 'selected' : ''}>Twilio WhatsApp Business</option>
+                    <option ${wa.provider === 'WATI / Interakt Webhook' ? 'selected' : ''}>WATI / Interakt Webhook</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Restaurant WhatsApp Number</label>
+                  <input id="wa-api-phone" type="text" value="${escapeHtml(wa.businessPhone || '')}" onchange="saveWhatsappApiConfig()" placeholder="97798XXXXXXXX" class="w-full px-3 py-2 rounded border border-gray-300 font-mono font-bold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Phone Number ID</label>
+                  <input id="wa-api-phone-id" type="text" value="${escapeHtml(wa.phoneNumberId || '')}" onchange="saveWhatsappApiConfig()" class="w-full px-3 py-2 rounded border border-gray-300 font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold text-gray-700 mb-1">Webhook Verify Token</label>
+                  <input id="wa-api-verify" type="text" value="${escapeHtml(wa.webhookVerifyToken || '')}" onchange="saveWhatsappApiConfig()" class="w-full px-3 py-2 rounded border border-gray-300 font-mono" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Permanent Bearer Access Token</label>
+                <input id="wa-api-token" type="password" value="${escapeHtml(wa.accessToken || '')}" onchange="saveWhatsappApiConfig()" class="w-full px-3 py-2 rounded border border-gray-300 font-mono" />
+              </div>
+
+              <div class="pt-2 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="saveWhatsappApiConfig(true)" class="px-3.5 py-2 rounded-lg bg-odoo-purple hover:bg-odoo-purpleDark text-white font-extrabold">
+                  💾 Save API Credentials
+                </button>
+                <button type="button" onclick="simulateIncomingWhatsappOrder()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
+                  ⚡ Simulate Incoming WhatsApp Order → KDS
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'menu_catalog') {
+        container.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-sm font-black text-gray-900">Menu Master & Live Stock Availability (86 Toggle)</h4>
+            <button type="button" onclick="adminAddQuickDish()" class="px-3 py-1.5 rounded bg-odoo-purple text-white text-xs font-extrabold">+ Add New Dish</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 border-b border-gray-200 uppercase font-extrabold text-gray-600">
+                <tr>
+                  <th class="p-2.5">SKU</th>
+                  <th class="p-2.5">Dish Name</th>
+                  <th class="p-2.5">Category</th>
+                  <th class="p-2.5">Price (Rs.)</th>
+                  <th class="p-2.5">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                ${erpState.menuItems
+                  .map(
+                    (m, i) => `
+                    <tr>
+                      <td class="p-2.5 font-mono font-bold">${m.id}</td>
+                      <td class="p-2.5 font-bold">${escapeHtml(m.name)}</td>
+                      <td class="p-2.5">${escapeHtml(m.category)}</td>
+                      <td class="p-2.5">
+                        <input type="number" value="${m.price}" onchange="erpState.menuItems[${i}].price=Number(this.value||0); saveErpState(); showToast('Price updated','success');" class="w-20 px-2 py-1 rounded border border-gray-300 font-bold" />
+                      </td>
+                      <td class="p-2.5">
+                        <button type="button" onclick="erpState.menuItems[${i}].available=!erpState.menuItems[${i}].available; saveErpState(); switchAdminSubTab('menu_catalog');" class="px-2.5 py-1 rounded font-bold ${m.available ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                          ${m.available ? 'In Stock' : 'Sold Out (86)'}
+                        </button>
+                      </td>
+                    </tr>
+                  `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === 'tax_zones') {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+            <div class="space-y-3">
+              <h4 class="text-sm font-black text-gray-900">Tax & Fiscal Rules</h4>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">VAT Percentage (%)</label>
+                <input type="number" value="${erpState.settings.vatPercent}" onchange="erpState.settings.vatPercent=Number(this.value||0); saveErpState(); showToast('VAT updated','success');" class="w-full px-3 py-2 rounded border border-gray-300 font-bold" />
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Opening Register Cash Float (Rs.)</label>
+                <input type="number" value="${erpState.settings.openingFloat}" onchange="erpState.settings.openingFloat=Number(this.value||0); saveErpState(); showToast('Opening float updated','success');" class="w-full px-3 py-2 rounded border border-gray-300 font-bold" />
+              </div>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-sm font-black text-gray-900">Mechinagar Delivery Location Rates (Rs.)</h4>
+              ${Object.values(erpState.deliveryZones)
+                .filter(z => z.code !== 'dinein')
+                .map(
+                  z => `
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-gray-800">${escapeHtml(z.name)}</span>
+                    <input type="number" value="${z.fee}" onchange="erpState.deliveryZones['${z.code}'].fee=Number(this.value||0); saveErpState(); showToast('Zone rate updated','success');" class="w-24 px-2 py-1 rounded border border-gray-300 font-bold text-right" />
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'master_db') {
+        container.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <h4 class="text-sm font-black text-gray-900">Security & Operational Audit Trail (${erpState.auditLogs.length} entries)</h4>
+            <div class="max-h-72 overflow-y-auto divide-y divide-gray-100 border border-gray-200 rounded-lg">
+              ${erpState.auditLogs
+                .map(
+                  l => `
+                  <div class="p-2.5 flex items-center justify-between gap-2">
+                    <span><strong class="text-odoo-purple">${escapeHtml(l.actor)}</strong> — ${escapeHtml(l.action)}</span>
+                    <span class="font-mono text-gray-400 shrink-0">${l.time}</span>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function adminAddQuickDish() {
+      const nextNum = erpState.menuItems.length + 1;
+      erpState.menuItems.push({
+        id: 'HC-' + (nextNum < 10 ? '0' + nextNum : nextNum),
+        name: 'Hotchilly Special Platter #' + nextNum,
+        category: 'Combos',
+        price: 390,
+        veg: false,
+        available: true,
+        emoji: '🌶️'
+      });
+      logAudit('Added new menu item to master catalog');
+      saveErpState();
+      switchAdminSubTab('menu_catalog');
+      showToast('New menu item added!', 'success');
+    }
+
+    function handleLogoFileUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        erpState.settings.customLogo = e.target.result;
+        hydrateBrandLogos();
+        logAudit('Updated custom restaurant logo');
+        saveErpState();
+        if (activeModule === 'admin') switchAdminSubTab('branding_whatsapp');
+        showToast('Restaurant logo updated across POS & receipts!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetRestaurantLogoToDefault() {
+      erpState.settings.customLogo = '';
+      hydrateBrandLogos();
+      logAudit('Restored official HOT CHILLY RESTAURANT circular logo');
+      saveErpState();
+      if (activeModule === 'admin') switchAdminSubTab('branding_whatsapp');
+      showToast('Official HOT CHILLY logo restored.', 'info');
+    }
+
+    function saveWhatsappApiConfig(notify = false) {
+      erpState.settings.whatsappApi = {
+        enabled: Boolean(document.getElementById('wa-api-enabled')?.checked),
+        provider: document.getElementById('wa-api-provider')?.value || 'Meta WhatsApp Cloud API',
+        businessPhone: document.getElementById('wa-api-phone')?.value || '',
+        phoneNumberId: document.getElementById('wa-api-phone-id')?.value || '',
+        webhookVerifyToken: document.getElementById('wa-api-verify')?.value || '',
+        accessToken: document.getElementById('wa-api-token')?.value || '',
+        autoSendReceipt: true
+      };
+      saveErpState();
+      if (notify) {
+        logAudit('Saved WhatsApp Order API configuration');
+        showToast('WhatsApp Order Integration API settings saved!', 'success');
+      }
+    }
+
+    function simulateIncomingWhatsappOrder() {
+      const orderRef = 'WA-' + Math.floor(2000 + Math.random() * 7000);
+      const kotId = 'KOT-' + Math.floor(300 + Math.random() * 699);
+      const todayIso = getRelativeIsoDate(0);
+
+      erpState.kdsTickets.unshift({
+        kotId,
+        orderRef,
+        tableOrZone: 'WhatsApp • Aayabari',
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        status: 'cooking',
+        waiter: 'WhatsApp Cloud API',
+        note: 'Incoming WhatsApp Order • Extra spicy jhol',
+        items: [
+          { name: 'Jhol Buff Momo (10 pcs)', qty: 2 },
+          { name: 'Dragon Chicken Chilly', qty: 1 }
+        ]
+      });
+
+      erpState.completedOrders.unshift({
+        orderRef,
+        dateIso: todayIso,
+        timestamp: todayIso + ', ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        tableOrZone: 'Aayabari (Delivery)',
+        customerPhone: '9814922334',
+        staffName: 'WhatsApp Cloud API',
+        paymentMethod: 'Fonepay QR',
+        subtotal: 630,
+        deliveryFee: 80,
+        total: 710,
+        status: 'Paid',
+        source: 'WhatsApp API',
+        items: [
+          { name: 'Jhol Buff Momo (10 pcs)', qty: 2, price: 160 },
+          { name: 'Dragon Chicken Chilly', qty: 1, price: 310 }
+        ]
+      });
+
+      logAudit(`Received incoming WhatsApp API order ${orderRef} -> Fired ${kotId}`);
+      saveErpState();
+      showToast(`Incoming WhatsApp Order ${orderRef} received & sent to Kitchen KDS!`, 'success');
+    }
+
+    // =========================================================================
+    // 12. STAFF LOGIN NUMBER EDITOR MODAL (OWNER ONLY)
+    // =========================================================================
+    function openAddStaffModal() {
+      if (!isOwnerUser()) {
+        showToast('Only Owner can create new Staff Login Numbers.', 'error');
+        return;
+      }
+      const nextNum = String(1000 + erpState.staffAccounts.length);
+      document.getElementById('staff-modal-title').textContent = 'Create New Staff Login Number';
+      document.getElementById('edit-staff-original-id').value = '';
+      document.getElementById('edit-staff-login-num').value = nextNum;
+      document.getElementById('edit-staff-pin').value = '6666';
+      document.getElementById('edit-staff-name').value = '';
+      document.getElementById('edit-staff-role').value = 'CASHIER';
+      document.getElementById('edit-staff-can-discount').checked = false;
+      document.getElementById('edit-staff-active').checked = true;
+      renderPermissionsCheckboxes(['floor', 'pos', 'orders']);
+      document.getElementById('staff-editor-modal').classList.remove('hidden');
+    }
+
+    function openEditStaffModal(loginNum) {
+      if (!isOwnerUser()) {
+        showToast('Only Owner can edit Staff Login Numbers.', 'error');
+        return;
+      }
+      const staff = erpState.staffAccounts.find(s => s.loginNumber === loginNum);
+      if (!staff) return;
+
+      document.getElementById('staff-modal-title').textContent = `Edit Staff Login #${staff.loginNumber}`;
+      document.getElementById('edit-staff-original-id').value = staff.loginNumber;
+      document.getElementById('edit-staff-login-num').value = staff.loginNumber;
+      document.getElementById('edit-staff-pin').value = staff.pin;
+      document.getElementById('edit-staff-name').value = staff.name;
+      document.getElementById('edit-staff-role').value = staff.role;
+      document.getElementById('edit-staff-can-discount').checked = Boolean(staff.canDiscountOrVoid || staff.isOwner);
+      document.getElementById('edit-staff-active').checked = Boolean(staff.active);
+      renderPermissionsCheckboxes(staff.isOwner ? ODOO_MODULES.map(m => m.id) : staff.allowedModules);
+      document.getElementById('staff-editor-modal').classList.remove('hidden');
+    }
+
+    function closeStaffEditorModal() {
+      document.getElementById('staff-editor-modal').classList.add('hidden');
+    }
+
+    function renderPermissionsCheckboxes(selectedIds) {
+      const grid = document.getElementById('edit-staff-perms-grid');
+      if (!grid) return;
+      grid.innerHTML = ODOO_MODULES.map(m => `
+        <label class="flex items-center gap-1.5 font-semibold text-gray-800">
+          <input type="checkbox" name="staff-perm-mod" value="${m.id}" ${selectedIds.includes(m.id) ? 'checked' : ''} />
+          <span>${m.icon} ${m.name}</span>
+        </label>
+      `).join('');
+    }
+
+    function applyRolePresetToCheckboxes(role) {
+      const presets = {
+        OWNER: ODOO_MODULES.map(m => m.id),
+        MANAGER: ['floor', 'pos', 'kds', 'delivery', 'orders', 'inventory', 'crm', 'accounting', 'staff'],
+        CASHIER: ['floor', 'pos', 'orders'],
+        WAITER: ['floor', 'pos'],
+        CHEF: ['kds', 'inventory'],
+        RIDER: ['delivery', 'orders']
+      };
+      renderPermissionsCheckboxes(presets[role] || ['floor', 'pos']);
+      document.getElementById('edit-staff-can-discount').checked = role === 'OWNER' || role === 'MANAGER';
+    }
+
+    function saveStaffAccount() {
+      const origId = document.getElementById('edit-staff-original-id').value;
+      const loginNumber = (document.getElementById('edit-staff-login-num').value || '').trim().toUpperCase();
+      const pin = (document.getElementById('edit-staff-pin').value || '').trim();
+      const name = (document.getElementById('edit-staff-name').value || '').trim();
+      const role = document.getElementById('edit-staff-role').value;
+      const isOwner = role === 'OWNER';
+      const canDiscountOrVoid = isOwner || document.getElementById('edit-staff-can-discount').checked;
+      const active = document.getElementById('edit-staff-active').checked;
+
+      const checkedMods = Array.from(document.querySelectorAll('input[name="staff-perm-mod"]:checked')).map(cb => cb.value);
+      const allowedModules = isOwner ? ODOO_MODULES.map(m => m.id) : checkedMods;
+
+      if (!loginNumber || !pin || !name) {
+        showToast('Login Number, PIN, and Name are required.', 'error');
+        return;
+      }
+
+      if (origId) {
+        const idx = erpState.staffAccounts.findIndex(s => s.loginNumber === origId);
+        if (idx >= 0) {
+          erpState.staffAccounts[idx] = {
+            ...erpState.staffAccounts[idx],
+            loginNumber,
+            pin,
+            name,
+            role,
+            isOwner,
+            canDiscountOrVoid,
+            active,
+            allowedModules
+          };
+        }
+        logAudit(`Updated Staff Login #${loginNumber} (${name} • ${role})`);
+      } else {
+        if (erpState.staffAccounts.some(s => s.loginNumber === loginNumber)) {
+          showToast(`Login Number #${loginNumber} already exists!`, 'error');
+          return;
+        }
+        erpState.staffAccounts.push({
+          loginNumber,
+          alias: 'STF' + loginNumber,
+          pin,
+          name,
+          role,
+          isOwner,
+          canDiscountOrVoid,
+          active,
+          clockedIn: false,
+          clockInTime: '',
+          allowedModules
+        });
+        logAudit(`Created new Staff Login #${loginNumber} (${name} • ${role})`);
+      }
+
+      saveErpState();
+      closeStaffEditorModal();
+      renderStaffModule();
+      if (activeModule === 'admin') switchAdminSubTab('staff_rbac');
+      showToast(`Staff Login #${loginNumber} saved!`, 'success');
+    }
+
+    function deleteStaffAccount(loginNum) {
+      erpState.staffAccounts = erpState.staffAccounts.filter(s => s.loginNumber !== loginNum);
+      logAudit(`Deleted Staff Login #${loginNum}`);
+      saveErpState();
+      switchAdminSubTab('staff_rbac');
+      showToast(`Staff Login #${loginNum} deleted.`, 'info');
+    }
+
+    // =========================================================================
+    // 13. SESSION MODAL, SEARCH, EXPORT & DEMO RESET
+    // =========================================================================
+    function openSessionModal() {
+      const totalRev = erpState.completedOrders.reduce((s, o) => s + o.total, 0);
+      const expectedDrawer = (erpState.settings.openingFloat || 5000) + totalRev;
+      document.getElementById('session-modal-body').innerHTML = `
+        <div class="flex justify-between"><span>Opened By:</span><strong>Owner (#1000)</strong></div>
+        <div class="flex justify-between"><span>Active Operator:</span><strong>${escapeHtml(currentStaff.name)} (#${currentStaff.loginNumber})</strong></div>
+        <div class="flex justify-between"><span>Opening Cash Float:</span><strong>Rs. ${erpState.settings.openingFloat}</strong></div>
+        <div class="flex justify-between"><span>Total Session Sales:</span><strong class="text-odoo-purple">Rs. ${totalRev}</strong></div>
+        <div class="flex justify-between pt-2 border-t border-gray-200 text-sm font-black">
+          <span>Expected Cash Drawer:</span><span class="text-emerald-700">Rs. ${expectedDrawer}</span>
+        </div>
+        <div class="flex gap-2 pt-3">
+          <button type="button" onclick="printZReportSlip()" class="flex-1 py-2 rounded bg-odoo-purple text-white font-bold">🖨️ Print Z-Report</button>
+          <button type="button" onclick="closeSessionModal()" class="flex-1 py-2 rounded bg-gray-100 font-bold text-gray-700">Close</button>
+        </div>
+      `;
+      document.getElementById('session-modal').classList.remove('hidden');
+    }
+
+    function closeSessionModal() {
+      document.getElementById('session-modal').classList.add('hidden');
+    }
+
+    function handleOdooControlSearch(val) {
+      if (activeModule === 'pos') {
+        const box = document.getElementById('pos-product-search');
+        if (box) {
+          box.value = val;
+          renderPosProductsGrid();
+        }
+      }
+    }
+
+    function exportFullDatabaseJson() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(erpState, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute('href', dataStr);
+      a.setAttribute('download', `hot_chilly_odoo_backup_${getRelativeIsoDate(0)}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      logAudit('Exported full ERP database JSON backup');
+      showToast('Full ERP database exported as JSON!', 'success');
+    }
+
+    function confirmFactoryResetWithOwnerPin() {
+      requestOwnerElevation(
+        'Factory Reset erases custom settings and restores default demo data. Enter Owner PIN to confirm.',
+        () => resetEntireErpDemo()
+      );
+    }
+
+    function resetEntireErpDemo() {
+      localStorage.removeItem(STORAGE_KEY);
+      erpState = loadErpState();
+      saveErpState();
+      renderLoginStaffCards();
+      if (currentStaff) {
+        currentStaff = erpState.staffAccounts[0];
+        updateSystrayAndRoleUi();
+        switchErpModule('floor');
+      }
+      showToast('Odoo ERP restored to clean factory defaults.', 'info');
+    }
+
+    function showToast(message, type = 'info') {
+      const stack = document.getElementById('toast-stack');
+      if (!stack) return;
+      const colors = {
+        success: 'bg-emerald-900 border-emerald-700 text-white',
+        error: 'bg-red-900 border-red-700 text-white',
+        info: 'bg-gray-900 border-gray-700 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-lg border shadow-lg text-xs font-bold flex items-center justify-between gap-2 animate-odoo ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${escapeHtml(message)}</span><button type="button" onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100">✕</button>`;
+      stack.appendChild(el);
+      setTimeout(() => { if (el.parentElement) el.remove(); }, 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateBrandLogos();
+      renderLoginStaffCards();
+    });
+  </script>
+</body>
+</html>
