@@ -1,0 +1,1776 @@
+{
+  "adminClaimed": false,
+  "staff": [],
+  "branches": [
+    {
+      "id": "br-main",
+      "name": "Hot Chilly Flagship",
+      "code": "HCR-01",
+      "address": "42 Spice Market Blvd, Downtown",
+      "phone": "+1 (555) 234-8910",
+      "currency": "USD",
+      "taxRate": 8.5,
+      "serviceChargeRate": 10,
+      "active": true
+    },
+    {
+      "id": "br-west",
+      "name": "Hot Chilly Westside",
+      "code": "HCR-02",
+      "address": "118 Harbour Plaza, West District",
+      "phone": "+1 (555) 234-8922",
+      "currency": "USD",
+      "taxRate": 8.5,
+      "serviceChargeRate": 10,
+      "active": true
+    }
+  ],
+  "zones": [
+    {
+      "id": "z-dining",
+      "branchId": "br-main",
+      "name": "Main Dining",
+      "bgTone": "#F8F9FA"
+    },
+    {
+      "id": "z-patio",
+      "branchId": "br-main",
+      "name": "Garden Patio",
+      "bgTone": "#F4F7F4"
+    },
+    {
+      "id": "z-bar",
+      "branchId": "br-main",
+      "name": "Spice Bar",
+      "bgTone": "#F7F6F5"
+    },
+    {
+      "id": "z-west-main",
+      "branchId": "br-west",
+      "name": "Main Hall",
+      "bgTone": "#F8F9FA"
+    }
+  ],
+  "walls": [
+    {
+      "id": "w-1",
+      "zoneId": "z-dining",
+      "x": 340,
+      "y": 12,
+      "w": 12,
+      "h": 150,
+      "label": "Partition"
+    },
+    {
+      "id": "w-2",
+      "zoneId": "z-dining",
+      "x": 640,
+      "y": 18,
+      "w": 180,
+      "h": 18,
+      "label": "Open Kitchen Pass"
+    },
+    {
+      "id": "w-3",
+      "zoneId": "z-patio",
+      "x": 30,
+      "y": 20,
+      "w": 320,
+      "h": 14,
+      "label": "Pergola Hedge"
+    },
+    {
+      "id": "w-4",
+      "zoneId": "z-bar",
+      "x": 180,
+      "y": 90,
+      "w": 460,
+      "h": 28,
+      "label": "Bar Counter"
+    }
+  ],
+  "tables": [
+    {
+      "id": "t-1",
+      "branchId": "br-main",
+      "zoneId": "z-dining",
+      "name": "T1",
+      "seats": 4,
+      "shape": "square",
+      "x": 60,
+      "y": 60,
+      "w": 100,
+      "h": 90,
+      "status": "Occupied",
+      "activeOrderId": "ord-1001"
+    },
+    {
+      "id": "t-2",
+      "branchId": "br-main",
+      "zoneId": "z-dining",
+      "name": "T2",
+      "seats": 2,
+      "shape": "round",
+      "x": 200,
+      "y": 65,
+      "w": 88,
+      "h": 88,
+      "status": "Available"
+    },
+    {
+      "id": "t-3",
+      "branchId": "br-main",
+      "zoneId": "z-dining",
+      "name": "T3",
+      "seats": 6,
+      "shape": "rect",
+      "x": 60,
+      "y": 205,
+      "w": 160,
+      "h": 96,
+      "status": "Cooking",
+      "activeOrderId": "ord-1002"
+    },
+    {
+      "id": "t-4",
+      "branchId": "br-main",
+      "zoneId": "z-dining",
+      "name": "T4",
+      "seats": 4,
+      "shape": "square",
+      "x": 260,
+      "y": 210,
+      "w": 100,
+      "h": 90,
+      "status": "Ready",
+      "activeOrderId": "ord-1003"
+    },
+    {
+      "id": "t-5",
+      "branchId": "br-main",
+      "zoneId": "z-dining",
+      "name": "T5",
+      "seats": 4,
+      "shape": "round",
+      "x": 420,
+      "y": 70,
+      "w": 96,
+      "h": 96,
+      "status": "Reserved"
+    },
+    {
+      "id": "t-6",
+      "branchId": "br-main",
+      "zoneId": "z-dining",
+      "name": "T6",
+      "seats": 8,
+      "shape": "rect",
+      "x": 420,
+      "y": 210,
+      "w": 180,
+      "h": 100,
+      "status": "Available"
+    },
+    {
+      "id": "t-7",
+      "branchId": "br-main",
+      "zoneId": "z-dining",
+      "name": "T7",
+      "seats": 2,
+      "shape": "round",
+      "x": 650,
+      "y": 95,
+      "w": 88,
+      "h": 88,
+      "status": "Available"
+    },
+    {
+      "id": "t-8",
+      "branchId": "br-main",
+      "zoneId": "z-dining",
+      "name": "T8",
+      "seats": 4,
+      "shape": "square",
+      "x": 650,
+      "y": 220,
+      "w": 104,
+      "h": 92,
+      "status": "Available"
+    },
+    {
+      "id": "t-p1",
+      "branchId": "br-main",
+      "zoneId": "z-patio",
+      "name": "P1",
+      "seats": 4,
+      "shape": "round",
+      "x": 80,
+      "y": 90,
+      "w": 96,
+      "h": 96,
+      "status": "Available"
+    },
+    {
+      "id": "t-p2",
+      "branchId": "br-main",
+      "zoneId": "z-patio",
+      "name": "P2",
+      "seats": 4,
+      "shape": "round",
+      "x": 240,
+      "y": 90,
+      "w": 96,
+      "h": 96,
+      "status": "Reserved"
+    },
+    {
+      "id": "t-p3",
+      "branchId": "br-main",
+      "zoneId": "z-patio",
+      "name": "P3",
+      "seats": 6,
+      "shape": "rect",
+      "x": 140,
+      "y": 230,
+      "w": 160,
+      "h": 90,
+      "status": "Available"
+    },
+    {
+      "id": "t-b1",
+      "branchId": "br-main",
+      "zoneId": "z-bar",
+      "name": "B1",
+      "seats": 2,
+      "shape": "round",
+      "x": 200,
+      "y": 150,
+      "w": 72,
+      "h": 72,
+      "status": "Available"
+    },
+    {
+      "id": "t-b2",
+      "branchId": "br-main",
+      "zoneId": "z-bar",
+      "name": "B2",
+      "seats": 2,
+      "shape": "round",
+      "x": 310,
+      "y": 150,
+      "w": 72,
+      "h": 72,
+      "status": "Occupied"
+    },
+    {
+      "id": "t-b3",
+      "branchId": "br-main",
+      "zoneId": "z-bar",
+      "name": "B3",
+      "seats": 2,
+      "shape": "round",
+      "x": 420,
+      "y": 150,
+      "w": 72,
+      "h": 72,
+      "status": "Available"
+    },
+    {
+      "id": "t-w1",
+      "branchId": "br-west",
+      "zoneId": "z-west-main",
+      "name": "W1",
+      "seats": 4,
+      "shape": "square",
+      "x": 90,
+      "y": 90,
+      "w": 100,
+      "h": 90,
+      "status": "Available"
+    },
+    {
+      "id": "t-w2",
+      "branchId": "br-west",
+      "zoneId": "z-west-main",
+      "name": "W2",
+      "seats": 6,
+      "shape": "rect",
+      "x": 260,
+      "y": 90,
+      "w": 160,
+      "h": 96,
+      "status": "Available"
+    }
+  ],
+  "menu": [
+    {
+      "id": "m-tandoori",
+      "sku": "HCR-101",
+      "barcode": "8901000101",
+      "name": "Sizzling Tandoori Platter",
+      "category": "Starters & Grill",
+      "subCategory": "Tandoor",
+      "price": 22.9,
+      "cost": 7.4,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Appetizer",
+      "prepMinutes": 16,
+      "spiceLevel": "Hot",
+      "comboSuggestId": "m-combo-feast",
+      "snoozed": false,
+      "image": "/src/assets/images/dish_tandoori_platter_1798375059462.jpg",
+      "description": "Charred chicken tikka, seekh kebabs, pickled onions, and mint chutney.",
+      "variants": [
+        {
+          "id": "v-reg",
+          "name": "Regular (Serves 2)",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-lg",
+          "name": "Family Platter (Serves 4)",
+          "priceDelta": 14
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-chk",
+          "qty": 0.45
+        },
+        {
+          "ingredientId": "ing-chilly",
+          "qty": 0.05
+        }
+      ],
+      "sortOrder": 1
+    },
+    {
+      "id": "m-wings",
+      "sku": "HCR-102",
+      "barcode": "8901000102",
+      "name": "Hot Chilly Glazed Wings",
+      "category": "Starters & Grill",
+      "subCategory": "Wings",
+      "price": 13.5,
+      "cost": 4.1,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Appetizer",
+      "prepMinutes": 11,
+      "spiceLevel": "Fiery",
+      "comboSuggestId": "m-combo-wings",
+      "snoozed": false,
+      "image": "/src/assets/images/dish_crispy_wings_1798375061092.jpg",
+      "description": "Crispy double-fried wings tossed in signature red chilly glaze with garlic dip.",
+      "variants": [
+        {
+          "id": "v-6",
+          "name": "6 pcs",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-12",
+          "name": "12 pcs",
+          "priceDelta": 8.5
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-wings",
+          "qty": 0.35
+        },
+        {
+          "ingredientId": "ing-chilly",
+          "qty": 0.04
+        }
+      ],
+      "sortOrder": 2
+    },
+    {
+      "id": "m-paneer-tikka",
+      "sku": "HCR-103",
+      "barcode": "8901000103",
+      "name": "Smoked Paneer Tikka",
+      "category": "Starters & Grill",
+      "subCategory": "Vegetarian",
+      "price": 14.5,
+      "cost": 4.6,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Appetizer",
+      "prepMinutes": 12,
+      "spiceLevel": "Medium",
+      "snoozed": false,
+      "description": "Marinated cottage cheese cubes grilled with charred bell peppers and red onions.",
+      "variants": [
+        {
+          "id": "v-std",
+          "name": "Standard",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-extra",
+          "name": "Extra Portion",
+          "priceDelta": 5
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-paneer",
+          "qty": 0.25
+        },
+        {
+          "ingredientId": "ing-chilly",
+          "qty": 0.03
+        }
+      ],
+      "sortOrder": 3
+    },
+    {
+      "id": "m-butter-chk",
+      "sku": "HCR-201",
+      "barcode": "8901000201",
+      "name": "Butter Chicken & Naan",
+      "category": "Signature Mains",
+      "subCategory": "Curries",
+      "price": 18.5,
+      "cost": 5.5,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Main",
+      "prepMinutes": 14,
+      "spiceLevel": "Mild",
+      "comboSuggestId": "m-combo-feast",
+      "snoozed": false,
+      "image": "/src/assets/images/dish_butter_chicken_1798375060106.jpg",
+      "description": "Velvety tomato cream curry with tandoor-roasted chicken and blistered garlic naan.",
+      "variants": [
+        {
+          "id": "v-reg",
+          "name": "With Garlic Naan",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-rice",
+          "name": "With Basmati Rice",
+          "priceDelta": 1.5
+        },
+        {
+          "id": "v-both",
+          "name": "Naan + Rice Combo",
+          "priceDelta": 4
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-chk",
+          "qty": 0.3
+        },
+        {
+          "ingredientId": "ing-cream",
+          "qty": 0.12
+        },
+        {
+          "ingredientId": "ing-flour",
+          "qty": 0.15
+        }
+      ],
+      "sortOrder": 4
+    },
+    {
+      "id": "m-biryani",
+      "sku": "HCR-202",
+      "barcode": "8901000202",
+      "name": "Hyderabadi Dum Biryani",
+      "category": "Signature Mains",
+      "subCategory": "Rice & Biryani",
+      "price": 17.9,
+      "cost": 5.1,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Main",
+      "prepMinutes": 15,
+      "spiceLevel": "Medium",
+      "comboSuggestId": "m-combo-feast",
+      "snoozed": false,
+      "image": "/src/assets/images/dish_biryani_pot_1798375059462.jpg",
+      "description": "Saffron-infused basmati rice layered with spiced chicken, crispy onions, and raita.",
+      "variants": [
+        {
+          "id": "v-chk",
+          "name": "Chicken",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-veg",
+          "name": "Paneer & Veg",
+          "priceDelta": -2
+        },
+        {
+          "id": "v-lamb",
+          "name": "Slow-Cooked Lamb",
+          "priceDelta": 3.5
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-rice",
+          "qty": 0.28
+        },
+        {
+          "ingredientId": "ing-chk",
+          "qty": 0.25
+        },
+        {
+          "ingredientId": "ing-chilly",
+          "qty": 0.03
+        }
+      ],
+      "sortOrder": 5
+    },
+    {
+      "id": "m-noodles",
+      "sku": "HCR-203",
+      "barcode": "8901000203",
+      "name": "Chilly Garlic Hakka Noodles",
+      "category": "Wok & Noodles",
+      "subCategory": "Noodles",
+      "price": 15.2,
+      "cost": 3.9,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Main",
+      "prepMinutes": 9,
+      "spiceLevel": "Hot",
+      "snoozed": false,
+      "image": "/src/assets/images/dish_chilly_noodles_1798375060978.jpg",
+      "description": "Wok-tossed noodles with crisp bell peppers, burnt garlic, sesame, and red chilli.",
+      "variants": [
+        {
+          "id": "v-veg",
+          "name": "Classic Veg",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-chk",
+          "name": "Add Roast Chicken",
+          "priceDelta": 3
+        },
+        {
+          "id": "v-shrimp",
+          "name": "Add Garlic Prawns",
+          "priceDelta": 4.5
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-noodle",
+          "qty": 0.25
+        },
+        {
+          "ingredientId": "ing-chilly",
+          "qty": 0.04
+        }
+      ],
+      "sortOrder": 6
+    },
+    {
+      "id": "m-naan",
+      "sku": "HCR-301",
+      "barcode": "8901000301",
+      "name": "Chilly Cheese Garlic Naan",
+      "category": "Breads & Sides",
+      "subCategory": "Naan",
+      "price": 5.5,
+      "cost": 1.2,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Main",
+      "prepMinutes": 5,
+      "spiceLevel": "Mild",
+      "snoozed": false,
+      "description": "Clay-oven flatbread stuffed with cheddar, green chilly, and brushed with herb butter.",
+      "variants": [
+        {
+          "id": "v-plain",
+          "name": "Butter Naan",
+          "priceDelta": -1.5
+        },
+        {
+          "id": "v-garlic",
+          "name": "Garlic Naan",
+          "priceDelta": -0.5
+        },
+        {
+          "id": "v-chilly",
+          "name": "Chilly Cheese",
+          "priceDelta": 0
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-flour",
+          "qty": 0.14
+        }
+      ],
+      "sortOrder": 7
+    },
+    {
+      "id": "m-grill-weight",
+      "sku": "HCR-302",
+      "barcode": "8901000302",
+      "name": "Mixed Grill Kebab (By kg)",
+      "category": "Starters & Grill",
+      "subCategory": "Sold by Weight",
+      "price": 34,
+      "cost": 13.5,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Main",
+      "prepMinutes": 18,
+      "spiceLevel": "Hot",
+      "soldByWeight": true,
+      "snoozed": false,
+      "description": "Custom weight order from the charcoal pit. Use digital scale entry on register.",
+      "variants": [
+        {
+          "id": "v-std",
+          "name": "Per kg",
+          "priceDelta": 0
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-chk",
+          "qty": 1
+        }
+      ],
+      "sortOrder": 8
+    },
+    {
+      "id": "m-lassi",
+      "sku": "HCR-401",
+      "barcode": "8901000401",
+      "name": "Saffron Mango Lassi",
+      "category": "Drinks & Bar",
+      "subCategory": "Coolers",
+      "price": 6.5,
+      "cost": 1.7,
+      "taxRate": 8.5,
+      "printerRoute": "Bar",
+      "courseDefault": "Drink",
+      "prepMinutes": 3,
+      "spiceLevel": "None",
+      "snoozed": false,
+      "image": "/src/assets/images/dish_mango_lassi_1798375062372.jpg",
+      "description": "Chilled Alphonso mango yogurt blend topped with saffron strands and pistachio.",
+      "variants": [
+        {
+          "id": "v-reg",
+          "name": "Regular 12oz",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-lg",
+          "name": "Large 18oz",
+          "priceDelta": 2
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-mango",
+          "qty": 0.18
+        }
+      ],
+      "sortOrder": 9
+    },
+    {
+      "id": "m-mojito",
+      "sku": "HCR-402",
+      "barcode": "8901000402",
+      "name": "Mint Lime Sparkler",
+      "category": "Drinks & Bar",
+      "subCategory": "Mocktails",
+      "price": 5.9,
+      "cost": 1.1,
+      "taxRate": 8.5,
+      "printerRoute": "Bar",
+      "courseDefault": "Drink",
+      "prepMinutes": 3,
+      "spiceLevel": "None",
+      "snoozed": false,
+      "description": "Muddled garden mint, fresh lime juice, cane syrup, and sparkling soda.",
+      "variants": [
+        {
+          "id": "v-classic",
+          "name": "Classic Lime",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-chilly",
+          "name": "Chilly Rim Upgrade",
+          "priceDelta": 1
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-lime",
+          "qty": 2
+        }
+      ],
+      "sortOrder": 10
+    },
+    {
+      "id": "m-jamun",
+      "sku": "HCR-501",
+      "barcode": "8901000501",
+      "name": "Warm Gulab Jamun",
+      "category": "Desserts",
+      "subCategory": "Sweets",
+      "price": 7.5,
+      "cost": 2,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Dessert",
+      "prepMinutes": 5,
+      "spiceLevel": "None",
+      "snoozed": false,
+      "description": "Cardamom-syrup milk dumplings served warm with vanilla bean ice cream.",
+      "variants": [
+        {
+          "id": "v-std",
+          "name": "3 pcs + Ice Cream",
+          "priceDelta": 0
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-cream",
+          "qty": 0.08
+        }
+      ],
+      "sortOrder": 11
+    },
+    {
+      "id": "m-combo-feast",
+      "sku": "HCR-601",
+      "barcode": "8901000601",
+      "name": "Hot Chilly Feast Combo",
+      "category": "Meal Combos",
+      "subCategory": "Bundles",
+      "price": 29.9,
+      "cost": 9.2,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Main",
+      "prepMinutes": 16,
+      "spiceLevel": "Medium",
+      "isCombo": true,
+      "snoozed": false,
+      "description": "Butter Chicken or Biryani + 6pc Chilly Wings + Garlic Naan + Mango Lassi (Save $6).",
+      "variants": [
+        {
+          "id": "v-bc",
+          "name": "Butter Chicken Bundle",
+          "priceDelta": 0
+        },
+        {
+          "id": "v-by",
+          "name": "Biryani Bundle",
+          "priceDelta": 0
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-chk",
+          "qty": 0.35
+        },
+        {
+          "ingredientId": "ing-wings",
+          "qty": 0.2
+        },
+        {
+          "ingredientId": "ing-mango",
+          "qty": 0.15
+        }
+      ],
+      "sortOrder": 12
+    },
+    {
+      "id": "m-combo-wings",
+      "sku": "HCR-602",
+      "barcode": "8901000602",
+      "name": "Wings & Cooler Combo",
+      "category": "Meal Combos",
+      "subCategory": "Bundles",
+      "price": 16.9,
+      "cost": 4.9,
+      "taxRate": 8.5,
+      "printerRoute": "Kitchen",
+      "courseDefault": "Appetizer",
+      "prepMinutes": 11,
+      "spiceLevel": "Hot",
+      "isCombo": true,
+      "snoozed": false,
+      "description": "6pc Hot Chilly Wings + Mint Lime Sparkler + Chilly Cheese Naan (Save $3).",
+      "variants": [
+        {
+          "id": "v-std",
+          "name": "Classic Combo",
+          "priceDelta": 0
+        }
+      ],
+      "recipe": [
+        {
+          "ingredientId": "ing-wings",
+          "qty": 0.35
+        },
+        {
+          "ingredientId": "ing-lime",
+          "qty": 2
+        }
+      ],
+      "sortOrder": 13
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1001",
+      "orderNumber": "#1001",
+      "branchId": "br-main",
+      "type": "Dine-In",
+      "platform": "Direct",
+      "tableId": "t-1",
+      "tableName": "T1",
+      "customerId": "c-1",
+      "customerName": "Aarav Patel",
+      "cashierId": "mgr-seed",
+      "cashierName": "Floor Cashier",
+      "guestCount": 3,
+      "items": [
+        {
+          "id": "oi-1",
+          "menuItemId": "m-tandoori",
+          "name": "Sizzling Tandoori Platter",
+          "variantName": "Regular (Serves 2)",
+          "printerRoute": "Kitchen",
+          "course": "Appetizer",
+          "seat": 1,
+          "qty": 1,
+          "unitPrice": 22.9,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "Extra mint chutney",
+          "spiceLevel": "Hot",
+          "courseHeld": false,
+          "kdsStage": "To Cook",
+          "sentToKitchen": true
+        },
+        {
+          "id": "oi-2",
+          "menuItemId": "m-butter-chk",
+          "name": "Butter Chicken & Naan",
+          "variantName": "With Garlic Naan",
+          "printerRoute": "Kitchen",
+          "course": "Main",
+          "seat": 2,
+          "qty": 2,
+          "unitPrice": 18.5,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "No nuts garnish",
+          "allergies": "Tree Nuts",
+          "courseHeld": true,
+          "kdsStage": "To Cook",
+          "sentToKitchen": true
+        },
+        {
+          "id": "oi-3",
+          "menuItemId": "m-lassi",
+          "name": "Saffron Mango Lassi",
+          "variantName": "Regular 12oz",
+          "printerRoute": "Bar",
+          "course": "Drink",
+          "seat": 1,
+          "qty": 2,
+          "unitPrice": 6.5,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "",
+          "courseHeld": false,
+          "kdsStage": "Preparing",
+          "sentToKitchen": true
+        }
+      ],
+      "subtotal": 72.9,
+      "discountTotal": 0,
+      "serviceCharge": 7.29,
+      "taxTotal": 6.2,
+      "tipAmount": 0,
+      "total": 86.39,
+      "payments": [],
+      "status": "Sent",
+      "kdsStage": "To Cook",
+      "createdAt": "2026-12-27T15:18:01.183Z",
+      "updatedAt": "2026-12-27T15:20:01.183Z"
+    },
+    {
+      "id": "ord-1002",
+      "orderNumber": "#1002",
+      "branchId": "br-main",
+      "type": "Dine-In",
+      "platform": "Direct",
+      "tableId": "t-3",
+      "tableName": "T3",
+      "customerName": "Table T3 Guests",
+      "cashierId": "mgr-seed",
+      "cashierName": "Floor Cashier",
+      "guestCount": 5,
+      "items": [
+        {
+          "id": "oi-4",
+          "menuItemId": "m-biryani",
+          "name": "Hyderabadi Dum Biryani",
+          "variantName": "Chicken",
+          "printerRoute": "Kitchen",
+          "course": "Main",
+          "seat": 1,
+          "qty": 3,
+          "unitPrice": 17.9,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "Serve raita on side",
+          "spiceLevel": "Medium",
+          "courseHeld": false,
+          "kdsStage": "Preparing",
+          "sentToKitchen": true
+        },
+        {
+          "id": "oi-5",
+          "menuItemId": "m-wings",
+          "name": "Hot Chilly Glazed Wings",
+          "variantName": "12 pcs",
+          "printerRoute": "Kitchen",
+          "course": "Appetizer",
+          "seat": 2,
+          "qty": 1,
+          "unitPrice": 22,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "Extra fiery glaze",
+          "spiceLevel": "Fiery",
+          "courseHeld": false,
+          "kdsStage": "Preparing",
+          "sentToKitchen": true
+        },
+        {
+          "id": "oi-6",
+          "menuItemId": "m-mojito",
+          "name": "Mint Lime Sparkler",
+          "variantName": "Chilly Rim Upgrade",
+          "printerRoute": "Bar",
+          "course": "Drink",
+          "seat": 3,
+          "qty": 3,
+          "unitPrice": 6.9,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "Light ice",
+          "courseHeld": false,
+          "kdsStage": "Ready",
+          "sentToKitchen": true
+        }
+      ],
+      "subtotal": 96.4,
+      "discountTotal": 0,
+      "serviceCharge": 9.64,
+      "taxTotal": 8.19,
+      "tipAmount": 0,
+      "total": 114.23,
+      "payments": [],
+      "status": "Sent",
+      "kdsStage": "Preparing",
+      "createdAt": "2026-12-27T15:10:01.183Z",
+      "updatedAt": "2026-12-27T15:24:01.183Z"
+    },
+    {
+      "id": "ord-1003",
+      "orderNumber": "#1003",
+      "branchId": "br-main",
+      "type": "Dine-In",
+      "platform": "QR Table",
+      "tableId": "t-4",
+      "tableName": "T4",
+      "customerName": "QR Guest (T4)",
+      "cashierId": "qr-self",
+      "cashierName": "QR Self-Order",
+      "guestCount": 2,
+      "items": [
+        {
+          "id": "oi-7",
+          "menuItemId": "m-noodles",
+          "name": "Chilly Garlic Hakka Noodles",
+          "variantName": "Add Roast Chicken",
+          "printerRoute": "Kitchen",
+          "course": "Main",
+          "seat": 1,
+          "qty": 2,
+          "unitPrice": 18.2,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "Extra sesame",
+          "spiceLevel": "Hot",
+          "courseHeld": false,
+          "kdsStage": "Ready",
+          "sentToKitchen": true
+        }
+      ],
+      "subtotal": 36.4,
+      "discountTotal": 0,
+      "serviceCharge": 3.64,
+      "taxTotal": 3.09,
+      "tipAmount": 0,
+      "total": 43.13,
+      "payments": [],
+      "status": "Sent",
+      "kdsStage": "Ready",
+      "createdAt": "2026-12-27T15:13:01.183Z",
+      "updatedAt": "2026-12-27T15:29:01.183Z"
+    },
+    {
+      "id": "ord-1004",
+      "orderNumber": "#1004",
+      "branchId": "br-main",
+      "type": "Delivery",
+      "platform": "UberEats",
+      "customerName": "Olivia Reed",
+      "cashierId": "hub-sync",
+      "cashierName": "Delivery Hub",
+      "guestCount": 1,
+      "items": [
+        {
+          "id": "oi-8",
+          "menuItemId": "m-combo-feast",
+          "name": "Hot Chilly Feast Combo",
+          "variantName": "Butter Chicken Bundle",
+          "printerRoute": "Kitchen",
+          "course": "Main",
+          "seat": 1,
+          "qty": 2,
+          "unitPrice": 29.9,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "Include extra cutlery",
+          "courseHeld": false,
+          "kdsStage": "Preparing",
+          "sentToKitchen": true
+        }
+      ],
+      "subtotal": 59.8,
+      "discountTotal": 0,
+      "serviceCharge": 0,
+      "taxTotal": 5.08,
+      "tipAmount": 6,
+      "total": 74.87,
+      "deliveryFee": 3.99,
+      "deliveryAddress": "284 Oakwood Ave, Apt 4B",
+      "deliveryStage": "Preparing",
+      "payments": [
+        {
+          "id": "pay-ue",
+          "method": "External Terminal",
+          "amount": 74.87,
+          "currency": "USD",
+          "fxRate": 1,
+          "reference": "UE-88241",
+          "timestamp": "2026-12-27T15:21:01.183Z"
+        }
+      ],
+      "status": "Sent",
+      "kdsStage": "Preparing",
+      "createdAt": "2026-12-27T15:21:01.183Z",
+      "updatedAt": "2026-12-27T15:26:01.183Z"
+    },
+    {
+      "id": "ord-1005",
+      "orderNumber": "#1005",
+      "branchId": "br-main",
+      "type": "Delivery",
+      "platform": "DoorDash",
+      "customerName": "Marcus Chen",
+      "cashierId": "hub-sync",
+      "cashierName": "Delivery Hub",
+      "guestCount": 1,
+      "items": [
+        {
+          "id": "oi-9",
+          "menuItemId": "m-wings",
+          "name": "Hot Chilly Glazed Wings",
+          "variantName": "12 pcs",
+          "printerRoute": "Kitchen",
+          "course": "Appetizer",
+          "seat": 1,
+          "qty": 1,
+          "unitPrice": 22,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "Mild spice please",
+          "spiceLevel": "Mild",
+          "courseHeld": false,
+          "kdsStage": "To Cook",
+          "sentToKitchen": true
+        },
+        {
+          "id": "oi-10",
+          "menuItemId": "m-naan",
+          "name": "Chilly Cheese Garlic Naan",
+          "variantName": "Garlic Naan",
+          "printerRoute": "Kitchen",
+          "course": "Main",
+          "seat": 1,
+          "qty": 2,
+          "unitPrice": 5,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "",
+          "courseHeld": false,
+          "kdsStage": "To Cook",
+          "sentToKitchen": true
+        }
+      ],
+      "subtotal": 32,
+      "discountTotal": 0,
+      "serviceCharge": 0,
+      "taxTotal": 2.72,
+      "tipAmount": 4,
+      "total": 41.71,
+      "deliveryFee": 2.99,
+      "deliveryAddress": "90 Cedar Lane",
+      "deliveryStage": "Incoming",
+      "payments": [],
+      "status": "Sent",
+      "kdsStage": "To Cook",
+      "createdAt": "2026-12-27T15:28:01.183Z",
+      "updatedAt": "2026-12-27T15:28:01.183Z"
+    },
+    {
+      "id": "ord-1006",
+      "orderNumber": "#1006",
+      "branchId": "br-main",
+      "type": "Takeaway",
+      "platform": "Website",
+      "customerId": "c-2",
+      "customerName": "Maya Lin",
+      "cashierId": "mgr-seed",
+      "cashierName": "POS Register",
+      "guestCount": 1,
+      "items": [
+        {
+          "id": "oi-11",
+          "menuItemId": "m-butter-chk",
+          "name": "Butter Chicken & Naan",
+          "variantName": "Naan + Rice Combo",
+          "printerRoute": "Kitchen",
+          "course": "Main",
+          "seat": 1,
+          "qty": 2,
+          "unitPrice": 22.5,
+          "discountPct": 5,
+          "taxRate": 8.5,
+          "notes": "",
+          "courseHeld": false,
+          "kdsStage": "Completed",
+          "sentToKitchen": true
+        },
+        {
+          "id": "oi-12",
+          "menuItemId": "m-lassi",
+          "name": "Saffron Mango Lassi",
+          "variantName": "Large 18oz",
+          "printerRoute": "Bar",
+          "course": "Drink",
+          "seat": 1,
+          "qty": 2,
+          "unitPrice": 8.5,
+          "discountPct": 5,
+          "taxRate": 8.5,
+          "notes": "",
+          "courseHeld": false,
+          "kdsStage": "Completed",
+          "sentToKitchen": true
+        }
+      ],
+      "subtotal": 62,
+      "discountTotal": 3.1,
+      "serviceCharge": 0,
+      "taxTotal": 5.01,
+      "tipAmount": 5,
+      "total": 68.91,
+      "deliveryStage": "Delivered",
+      "invoiceRequested": true,
+      "companyName": "HarbourTech LLC",
+      "payments": [
+        {
+          "id": "pay-1006",
+          "method": "Card",
+          "amount": 68.91,
+          "currency": "USD",
+          "fxRate": 1,
+          "reference": "VISA-4920",
+          "timestamp": "2026-12-27T13:57:01.183Z"
+        }
+      ],
+      "status": "Paid",
+      "kdsStage": "Completed",
+      "createdAt": "2026-12-27T13:32:01.183Z",
+      "updatedAt": "2026-12-27T13:57:01.183Z",
+      "paidAt": "2026-12-27T13:57:01.183Z"
+    },
+    {
+      "id": "ord-1007",
+      "orderNumber": "#1007",
+      "branchId": "br-main",
+      "type": "Dine-In",
+      "platform": "Direct",
+      "customerId": "c-4",
+      "customerName": "Sophia Brooks",
+      "cashierId": "mgr-seed",
+      "cashierName": "POS Register",
+      "guestCount": 4,
+      "items": [
+        {
+          "id": "oi-13",
+          "menuItemId": "m-tandoori",
+          "name": "Sizzling Tandoori Platter",
+          "variantName": "Family Platter (Serves 4)",
+          "printerRoute": "Kitchen",
+          "course": "Appetizer",
+          "seat": 1,
+          "qty": 1,
+          "unitPrice": 36.9,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "",
+          "courseHeld": false,
+          "kdsStage": "Completed",
+          "sentToKitchen": true
+        },
+        {
+          "id": "oi-14",
+          "menuItemId": "m-biryani",
+          "name": "Hyderabadi Dum Biryani",
+          "variantName": "Slow-Cooked Lamb",
+          "printerRoute": "Kitchen",
+          "course": "Main",
+          "seat": 2,
+          "qty": 2,
+          "unitPrice": 21.4,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "",
+          "courseHeld": false,
+          "kdsStage": "Completed",
+          "sentToKitchen": true
+        },
+        {
+          "id": "oi-15",
+          "menuItemId": "m-jamun",
+          "name": "Warm Gulab Jamun",
+          "variantName": "3 pcs + Ice Cream",
+          "printerRoute": "Kitchen",
+          "course": "Dessert",
+          "seat": 1,
+          "qty": 2,
+          "unitPrice": 7.5,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "",
+          "courseHeld": false,
+          "kdsStage": "Completed",
+          "sentToKitchen": true
+        }
+      ],
+      "subtotal": 94.7,
+      "discountTotal": 0,
+      "serviceCharge": 9.47,
+      "taxTotal": 8.05,
+      "tipAmount": 14,
+      "total": 126.22,
+      "payments": [
+        {
+          "id": "pay-1007a",
+          "method": "Card",
+          "amount": 86.22,
+          "currency": "USD",
+          "fxRate": 1,
+          "timestamp": "2026-12-27T12:32:01.183Z"
+        },
+        {
+          "id": "pay-1007b",
+          "method": "Cash",
+          "amount": 40,
+          "currency": "USD",
+          "fxRate": 1,
+          "timestamp": "2026-12-27T12:32:01.183Z"
+        }
+      ],
+      "status": "Paid",
+      "kdsStage": "Completed",
+      "createdAt": "2026-12-27T12:02:01.183Z",
+      "updatedAt": "2026-12-27T12:32:01.183Z",
+      "paidAt": "2026-12-27T12:32:01.183Z"
+    },
+    {
+      "id": "ord-1008",
+      "orderNumber": "#1008",
+      "branchId": "br-main",
+      "type": "Kiosk",
+      "platform": "Kiosk",
+      "customerName": "Walk-in Guest",
+      "cashierId": "kiosk-1",
+      "cashierName": "Lobby Kiosk",
+      "guestCount": 1,
+      "items": [
+        {
+          "id": "oi-16",
+          "menuItemId": "m-combo-wings",
+          "name": "Wings & Cooler Combo",
+          "variantName": "Classic Combo",
+          "printerRoute": "Kitchen",
+          "course": "Appetizer",
+          "seat": 1,
+          "qty": 1,
+          "unitPrice": 16.9,
+          "discountPct": 0,
+          "taxRate": 8.5,
+          "notes": "",
+          "courseHeld": false,
+          "kdsStage": "Completed",
+          "sentToKitchen": true
+        }
+      ],
+      "subtotal": 16.9,
+      "discountTotal": 0,
+      "serviceCharge": 0,
+      "taxTotal": 1.44,
+      "tipAmount": 1.5,
+      "total": 19.84,
+      "payments": [
+        {
+          "id": "pay-1008",
+          "method": "External Terminal",
+          "amount": 19.84,
+          "currency": "USD",
+          "fxRate": 1,
+          "reference": "NFC-2941",
+          "timestamp": "2026-12-27T14:37:01.183Z"
+        }
+      ],
+      "status": "Paid",
+      "kdsStage": "Completed",
+      "createdAt": "2026-12-27T14:27:01.183Z",
+      "updatedAt": "2026-12-27T14:37:01.183Z",
+      "paidAt": "2026-12-27T14:37:01.183Z"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "res-1",
+      "branchId": "br-main",
+      "guestName": "Liam & Hannah Park",
+      "phone": "+1 555-341-9920",
+      "email": "lpark@example.com",
+      "partySize": 4,
+      "date": "2026-12-27",
+      "time": "18:30",
+      "source": "Google Maps",
+      "tableId": "t-5",
+      "notes": "Anniversary booth requested",
+      "status": "Confirmed",
+      "createdAt": "2026-12-27T11:32:01.183Z"
+    },
+    {
+      "id": "res-2",
+      "branchId": "br-main",
+      "guestName": "Priya Nair",
+      "phone": "+1 555-482-1174",
+      "partySize": 6,
+      "date": "2026-12-27",
+      "time": "19:15",
+      "source": "Website",
+      "tableId": "t-6",
+      "notes": "High chair needed for toddler",
+      "status": "Confirmed",
+      "createdAt": "2026-12-27T12:32:01.183Z"
+    },
+    {
+      "id": "res-3",
+      "branchId": "br-main",
+      "guestName": "Noah Bennett",
+      "phone": "+1 555-774-2055",
+      "partySize": 4,
+      "date": "2026-12-27",
+      "time": "20:00",
+      "source": "Google Maps",
+      "tableId": "t-p2",
+      "notes": "Patio seating preferred",
+      "status": "Pending",
+      "createdAt": "2026-12-27T14:32:01.183Z"
+    },
+    {
+      "id": "res-4",
+      "branchId": "br-main",
+      "guestName": "Elena Gomez",
+      "phone": "+1 555-908-3341",
+      "partySize": 2,
+      "date": "2026-12-27",
+      "time": "20:30",
+      "source": "Phone",
+      "notes": "Gluten-free menu inquiry",
+      "status": "Confirmed",
+      "createdAt": "2026-12-27T14:57:01.183Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": "c-1",
+      "name": "Aarav Patel",
+      "phone": "+1 555-0142",
+      "email": "aarav.p@example.com",
+      "loyaltyPoints": 420,
+      "eWalletBalance": 35,
+      "totalSpent": 842.5,
+      "visits": 18,
+      "tags": [
+        "VIP",
+        "Spicy Lover"
+      ],
+      "lastVisit": "2026-12-27"
+    },
+    {
+      "id": "c-2",
+      "name": "Maya Lin",
+      "phone": "+1 555-0188",
+      "email": "maya.lin@example.com",
+      "company": "HarbourTech LLC",
+      "loyaltyPoints": 260,
+      "eWalletBalance": 18.5,
+      "totalSpent": 519,
+      "visits": 9,
+      "tags": [
+        "Corporate",
+        "Regular"
+      ],
+      "lastVisit": "2026-12-27"
+    },
+    {
+      "id": "c-3",
+      "name": "Daniel Rivera",
+      "phone": "+1 555-0194",
+      "email": "drivera@example.com",
+      "loyaltyPoints": 115,
+      "eWalletBalance": 0,
+      "totalSpent": 230,
+      "visits": 5,
+      "tags": [
+        "Takeaway"
+      ],
+      "lastVisit": "2026-12-25"
+    },
+    {
+      "id": "c-4",
+      "name": "Sophia Brooks",
+      "phone": "+1 555-0167",
+      "email": "sophia.b@example.com",
+      "company": "Brooks Design",
+      "loyaltyPoints": 680,
+      "eWalletBalance": 80,
+      "totalSpent": 1340.2,
+      "visits": 26,
+      "tags": [
+        "VIP",
+        "Dine-In"
+      ],
+      "lastVisit": "2026-12-26"
+    }
+  ],
+  "giftCards": [
+    {
+      "id": "gc-1",
+      "code": "CHILLY-50-AA",
+      "initialAmount": 50,
+      "balance": 50,
+      "customerName": "Aarav Patel",
+      "expiresAt": "2027-12-31",
+      "active": true,
+      "createdAt": "2026-12-27"
+    },
+    {
+      "id": "gc-2",
+      "code": "CHILLY-100-VIP",
+      "initialAmount": 100,
+      "balance": 62.5,
+      "customerName": "Sophia Brooks",
+      "expiresAt": "2027-06-30",
+      "active": true,
+      "createdAt": "2026-12-10"
+    }
+  ],
+  "pricelists": [
+    {
+      "id": "pl-dine",
+      "name": "Standard Dine-In",
+      "orderType": "Dine-In",
+      "discountPct": 0,
+      "active": true
+    },
+    {
+      "id": "pl-take",
+      "name": "Takeaway Value (5% Off)",
+      "orderType": "Takeaway",
+      "discountPct": 5,
+      "active": true
+    },
+    {
+      "id": "pl-happy",
+      "name": "Happy Hour Drinks (20% Off)",
+      "orderType": "All",
+      "discountPct": 20,
+      "happyHourWindow": "15:00 – 18:00",
+      "active": false
+    },
+    {
+      "id": "pl-bulk",
+      "name": "Catering / Large Order (10% Off)",
+      "orderType": "All",
+      "discountPct": 10,
+      "minQty": 6,
+      "active": true
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing-chk",
+      "branchId": "br-main",
+      "sku": "ING-001",
+      "name": "Chicken Breast & Thighs",
+      "unit": "kg",
+      "stockQty": 28.5,
+      "reorderLevel": 10,
+      "unitCost": 6.4,
+      "supplier": "Prime Poultry Co."
+    },
+    {
+      "id": "ing-rice",
+      "branchId": "br-main",
+      "sku": "ING-002",
+      "name": "Aged Basmati Rice",
+      "unit": "kg",
+      "stockQty": 42,
+      "reorderLevel": 15,
+      "unitCost": 2.8,
+      "supplier": "Golden Grain Imports"
+    },
+    {
+      "id": "ing-chilly",
+      "branchId": "br-main",
+      "sku": "ING-003",
+      "name": "Hot Chilly House Paste",
+      "unit": "kg",
+      "stockQty": 4.2,
+      "reorderLevel": 5,
+      "unitCost": 9.5,
+      "supplier": "SpiceCraft Kitchen"
+    },
+    {
+      "id": "ing-cream",
+      "branchId": "br-main",
+      "sku": "ING-004",
+      "name": "Fresh Heavy Cream",
+      "unit": "L",
+      "stockQty": 14,
+      "reorderLevel": 6,
+      "unitCost": 4.2,
+      "supplier": "Valley Dairy"
+    },
+    {
+      "id": "ing-flour",
+      "branchId": "br-main",
+      "sku": "ING-005",
+      "name": "Tandoor Bread Flour",
+      "unit": "kg",
+      "stockQty": 30,
+      "reorderLevel": 10,
+      "unitCost": 1.5,
+      "supplier": "Golden Grain Imports"
+    },
+    {
+      "id": "ing-noodle",
+      "branchId": "br-main",
+      "sku": "ING-006",
+      "name": "Fresh Hakka Noodles",
+      "unit": "kg",
+      "stockQty": 8.5,
+      "reorderLevel": 8,
+      "unitCost": 3.1,
+      "supplier": "Dragon Mill Foods"
+    },
+    {
+      "id": "ing-mango",
+      "branchId": "br-main",
+      "sku": "ING-007",
+      "name": "Alphonso Mango Pulp",
+      "unit": "L",
+      "stockQty": 9.5,
+      "reorderLevel": 4,
+      "unitCost": 5.8,
+      "supplier": "Tropic Fresh"
+    },
+    {
+      "id": "ing-paneer",
+      "branchId": "br-main",
+      "sku": "ING-008",
+      "name": "Farm Paneer Cheese",
+      "unit": "kg",
+      "stockQty": 3.1,
+      "reorderLevel": 5,
+      "unitCost": 8.2,
+      "supplier": "Valley Dairy"
+    },
+    {
+      "id": "ing-lime",
+      "branchId": "br-main",
+      "sku": "ING-009",
+      "name": "Fresh Limes & Mint",
+      "unit": "pcs",
+      "stockQty": 65,
+      "reorderLevel": 25,
+      "unitCost": 0.35,
+      "supplier": "Green Grove Produce"
+    },
+    {
+      "id": "ing-wings",
+      "branchId": "br-main",
+      "sku": "ING-010",
+      "name": "Jumbo Chicken Wings",
+      "unit": "kg",
+      "stockQty": 18,
+      "reorderLevel": 8,
+      "unitCost": 5.2,
+      "supplier": "Prime Poultry Co."
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "id": "po-1",
+      "branchId": "br-main",
+      "poNumber": "PO-2026-041",
+      "ingredientId": "ing-chilly",
+      "ingredientName": "Hot Chilly House Paste",
+      "qty": 10,
+      "unit": "kg",
+      "totalCost": 95,
+      "supplier": "SpiceCraft Kitchen",
+      "status": "Ordered",
+      "createdAt": "2026-12-27T10:32:01.183Z"
+    }
+  ],
+  "cashSessions": [
+    {
+      "id": "cs-101",
+      "branchId": "br-main",
+      "openedBy": "Opening Shift",
+      "openedAt": "2026-12-27T10:32:01.183Z",
+      "openingFloat": 250,
+      "cashSales": 40,
+      "cardSales": 155.13,
+      "otherSales": 19.84,
+      "tipsTotal": 20.5,
+      "taxTotal": 14.5,
+      "expectedCash": 290,
+      "status": "Open"
+    }
+  ],
+  "cashMovements": [
+    {
+      "id": "cm-1",
+      "sessionId": "cs-101",
+      "type": "In",
+      "amount": 250,
+      "reason": "Opening register float",
+      "staffName": "Opening Shift",
+      "timestamp": "2026-12-27T10:32:01.183Z"
+    }
+  ],
+  "accountingEntries": [
+    {
+      "id": "ac-1",
+      "branchId": "br-main",
+      "date": "2026-12-27",
+      "reference": "#1006",
+      "account": "4000 · Food & Drink Sales",
+      "description": "Maya Lin (Takeaway · Website)",
+      "debit": 0,
+      "credit": 58.9,
+      "paymentMethod": "Card"
+    },
+    {
+      "id": "ac-2",
+      "branchId": "br-main",
+      "date": "2026-12-27",
+      "reference": "#1006",
+      "account": "2100 · Sales Tax Payable",
+      "description": "8.5% Sales Tax on #1006",
+      "debit": 0,
+      "credit": 5.01,
+      "paymentMethod": "Card"
+    },
+    {
+      "id": "ac-3",
+      "branchId": "br-main",
+      "date": "2026-12-27",
+      "reference": "#1007",
+      "account": "4000 · Food & Drink Sales",
+      "description": "Sophia Brooks (Dine-In)",
+      "debit": 0,
+      "credit": 104.17,
+      "paymentMethod": "Split Card/Cash"
+    },
+    {
+      "id": "ac-4",
+      "branchId": "br-main",
+      "date": "2026-12-27",
+      "reference": "#1007",
+      "account": "2100 · Sales Tax Payable",
+      "description": "8.5% Sales Tax on #1007",
+      "debit": 0,
+      "credit": 8.05,
+      "paymentMethod": "Split Card/Cash"
+    },
+    {
+      "id": "ac-5",
+      "branchId": "br-main",
+      "date": "2026-12-27",
+      "reference": "#1008",
+      "account": "4000 · Food & Drink Sales",
+      "description": "Walk-in Guest (Kiosk)",
+      "debit": 0,
+      "credit": 16.9,
+      "paymentMethod": "External Terminal"
+    }
+  ],
+  "shifts": [],
+  "campaigns": [
+    {
+      "id": "cmp-1",
+      "name": "Weekend Biryani Night",
+      "channel": "SMS",
+      "audience": "VIP & Regulars",
+      "message": "Show this message for 15% off Hyderabadi Dum Biryani this Friday & Saturday at Hot Chilly Restaurant!",
+      "recipients": 142,
+      "sentAt": "2026-12-24T17:00:00Z"
+    }
+  ],
+  "orderSeq": 1009
+}

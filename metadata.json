@@ -1,0 +1,6 @@
+{
+  "name": "HOT CHILLY RESTAURANT",
+  "description": "Full-featured restaurant Point of Sale, visual floor plan, Kitchen Display System, QR self-ordering, kiosk, loyalty, inventory, accounting, HR, and AI insights for Hot Chilly Restaurant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
