@@ -6,8 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/HOTCHILLY-POS/',
     plugins: [
-      base:'/HOTCHILLY-POS/'
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
